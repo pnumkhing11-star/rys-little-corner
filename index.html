@@ -69,6 +69,20 @@ body[data-theme="midnight"] .theme-control select{background:#202d43;color:#e8e2
 body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show{box-shadow:0 12px 36px #0008}
 @media(max-width:600px){.uta-widget{right:10px;bottom:10px;width:188px}.uta-image{height:92px}.uta-show{right:10px;bottom:10px}}
 
+
+/* Uta's tiny focus companion */
+.uta-timer-widget{position:fixed;right:20px;bottom:20px;z-index:25;width:clamp(178px,20vw,218px);padding:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 36px #10182730;display:flex;flex-direction:column;gap:8px}
+.uta-timer-head{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.04em}
+.uta-timer-image{display:block;width:100%;height:128px;object-fit:cover;object-position:center 28%;border-radius:11px;background:var(--line)}
+.uta-timer-quote{font-size:11px;line-height:1.65;color:var(--ink);margin:0;max-height:112px;overflow:auto;white-space:pre-line}
+.uta-timer-actions{display:flex;align-items:center;gap:6px}
+.uta-timer-actions .btn{flex:1;padding:8px 7px;font-size:10px}
+.uta-timer-source{font-size:9px;color:var(--muted);text-align:center;text-decoration:none}
+.uta-timer-source:hover{text-decoration:underline;color:var(--rose)}
+.uta-timer-show{position:fixed;right:20px;bottom:20px;z-index:25;border:1px solid var(--line);border-radius:24px;padding:10px 14px;background:var(--card);color:var(--ink);box-shadow:0 8px 25px #10182725;font-size:11px;font-weight:700}
+body[data-theme="midnight"] .uta-timer-widget,body[data-theme="midnight"] .uta-timer-show{box-shadow:0 12px 36px #0008}
+@media(max-width:600px){.uta-timer-widget{right:9px;bottom:9px;width:174px;padding:8px}.uta-timer-image{height:94px}.uta-timer-quote{font-size:10px;max-height:82px}.uta-timer-show{right:9px;bottom:9px}}
+
 </style>
 </head>
 <body>
@@ -83,6 +97,16 @@ body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show{bo
 <div id="pomoSettings" class="grid four hidden"><label class="field">Focus (นาที)<input id="focusMin" type="number" min="1" max="300" value="25"></label><label class="field">พักสั้น<input id="shortMin" type="number" min="1" max="120" value="5"></label><label class="field">พักยาว<input id="longMin" type="number" min="1" max="180" value="15"></label><label class="field">พักยาวทุกๆ<input id="cycles" type="number" min="1" max="12" value="4"></label><button id="setPomo" class="btn wide" style="grid-column:1/-1;margin-top:0">ใช้การตั้งค่านี้</button></div>
 <div class="timer"><small id="phaseLabel">READY WHEN YOU ARE</small><div id="digits" class="digits">25:00</div><p id="timerNote">ทุกนาทีเป็นเวลาของคุณ</p></div><div class="progress"><span id="progressBar"></span></div>
 <div class="actions"><button id="startPause" class="btn primary">▶ เริ่ม</button><button id="reset" class="btn">↺ เริ่มใหม่</button><button id="skip" class="btn hidden">ข้ามช่วง →</button></div>
+
+<div id="utaTimerWidget" class="uta-timer-widget" aria-live="polite">
+  <div class="uta-timer-head"><span>♡ Uta's focus corner</span><button id="utaTimerClose" class="uta-icon-btn" type="button" aria-label="ซ่อนวิดเจ็ต">×</button></div>
+  <img id="utaTimerImage" class="uta-timer-image" src="https://i.pinimg.com/736x/11/ef/55/11ef5564503b793b4a833bdae517bbfb.jpg" alt="ภาพตัวละครอูตะ">
+  <p id="utaTimerQuote" class="uta-timer-quote">เริ่มจับเวลาเถอะ ฉันจะนั่งเป็นเพื่อนตรงนี้เอง</p>
+  <div class="uta-timer-actions"><button id="utaTimerShuffle" class="btn" type="button">↻ สุ่มใหม่</button></div>
+  <a class="uta-timer-source" href="https://www.pinterest.com/pin/788904059773027543/" target="_blank" rel="noopener noreferrer">ดูภาพอูตะเพิ่มเติม ↗</a>
+</div>
+<button id="utaTimerShow" class="uta-timer-show hidden" type="button">♡ เรียกอูตะกลับมา</button>
+
 </section>
 <section id="draw" class="card panel hidden"><div class="eyebrow">TODAY'S ART PROMPT</div><h2 class="serif">วันนี้วาดอะไรดีนะ?</h2><p class="desc">เลือกหมวดและอุปกรณ์ หรือปล่อยให้สุ่มทั้งหมดก็ได้</p>
 <div class="grid"><label class="field">หมวดภาพ<select id="drawCategory"><option value="all">สุ่มทุกหมวด</option><option>คน</option><option>สัตว์</option><option>สิ่งของ</option><option>สถานที่</option></select></label><label class="field">อุปกรณ์<select id="medium"><option value="all">สุ่มอุปกรณ์</option><option>สีน้ำ</option><option>สีไม้</option><option>ลายเส้น</option></select></label></div><button id="drawBtn" class="btn rose wide">✧ สุ่มโจทย์วาดรูป</button><div id="drawResult" class="grid hidden"></div><p class="hint">โจทย์จะมีทั้งหัวข้อภาพ เทคนิค และ Challenge เพื่อฝึก Gesture, Anatomy, Perspective, แสงเงา และพื้นผิวอย่างหลากหลาย</p></section>
@@ -217,6 +241,56 @@ $('utaShuffle').onclick=shuffleUta;
 $('utaClose').onclick=()=>{$('utaWidget').classList.add('hidden');$('utaShow').classList.remove('hidden')};
 $('utaShow').onclick=()=>{$('utaShow').classList.add('hidden');$('utaWidget').classList.remove('hidden')};
 shuffleUta();
+
+
+
+const utaTimerImages=[
+'https://i.pinimg.com/736x/11/ef/55/11ef5564503b793b4a833bdae517bbfb.jpg',
+'https://i.pinimg.com/736x/24/c9/c3/24c9c36181e2c567924e14bba29d2e28.jpg',
+'https://i.pinimg.com/1200x/2f/f5/10/2ff5109e5c528c4a0b7264fdb4c6cbec.jpg',
+'https://i.pinimg.com/736x/6b/0b/34/6b0b343f772193f530622a91a46c1dc8.jpg',
+'https://i.pinimg.com/736x/b8/2d/2a/b82d2afc6a4fded133ed73c3cf8812e2.jpg',
+'https://i.pinimg.com/1200x/66/22/01/6622016b414a928fa8ae872dcf46b163.jpg'
+];
+const utaTimerQuotes=[
+'มองอะไรอยู่? หรือว่ากำลังพยายามจำหน้าฉันให้ขึ้นใจ?',
+'บางทีหน้ากากก็ซื่อตรงกว่าคนสวมมันนะ… เธอว่าไหม?',
+'อย่าจ้องนานนักสิ เดี๋ยวฉันคิดว่าเธอชอบขึ้นมาจริง ๆ',
+'วันนี้ดูเหนื่อยนะ มานั่งพักตรงนี้ก่อนก็ได้',
+'ฉันจำเธอได้อยู่แล้ว ไม่ต้องพยายามทำตัวให้น่าจดจำหรอก',
+'I can live neither with you, nor without you.',
+'วันนี้จะกินอะไรดี? เลือกเองเถอะ ฉันอยากรู้ว่าเธอชอบอะไร',
+'มานั่งตรงนี้สิ ไม่ได้มีอะไรหรอก แค่ตรงนี้ว่างพอดี',
+'เธอทำหน้าแบบนั้นอีกแล้ว… รู้ตัวไหมว่าตัวเองอ่านง่ายกว่าที่คิด?',
+'ขอยืมมือหน่อยได้ไหม? อืม แค่อยากดูแหวนวงนี้บนมือเธอ',
+'ผมยุ่งแล้วนะ มานี่สิ เดี๋ยวจัดให้… อืม แบบนี้ค่อยดูเหมือนคนตื่นแล้วหน่อย',
+'มือเริ่มล้าแล้วหรือ? พักก่อนก็ได้ งานศิลปะไม่หนีไปไหนหรอก',
+'วันนี้ทำได้เท่านี้ก็เท่านี้ พรุ่งนี้ค่อยกลับมาจัดการมันต่อ ฉันยังอยู่แถวนี้',
+'วันนี้เธอเงียบกว่าปกตินะ ฉันควรถาม หรือควรนั่งอยู่ตรงนี้เฉย ๆ ดี?',
+'ถ้าไม่อยากยิ้มก็ไม่ต้องยิ้ม ฉันไม่ได้มาที่นี่เพื่อดูสีหน้าที่เธอเตรียมไว้ให้คนอื่น',
+'เธอนี่ชอบทำให้ฉันเสียสมาธิอยู่เรื่อยเลยนะ… ตั้งใจหรือเปล่า?',
+'ทำหน้าแบบนั้นอีกแล้ว ระวังนะ ฉันอาจเข้าใจว่าเธอกำลังอ้อน',
+'ยังไม่นอนอีกเหรอ? พรุ่งนี้เธอก็ต้องตื่นมาใช้ชีวิตต่อไม่ใช่หรือไง',
+'ฉันจำรายละเอียดเล็ก ๆ ของเธอได้เยอะกว่าที่คิดนะ น่าประหลาดดี',
+'คนอื่นจะเข้าใจฉันยังไงก็เรื่องของพวกเขา แต่เธอไม่จำเป็นต้องเดาอยู่ตลอดหรอก',
+'วันนี้ฉันมีเวลา… และฉันเลือกเอามาให้เธอแล้ว',
+'อย่าหายไปโดยไม่บอกกันสิ ฉันไม่ชอบต้องตามหาอะไรที่สำคัญ',
+'ฉันไม่ได้บอกว่าเธอเป็นคนโปรดสักหน่อย… แค่ยังไม่อยากให้ใครมาแย่งที่ตรงนี้ไปเท่านั้นเอง'
+];
+let lastUtaTimerImage=-1,lastUtaTimerQuote=-1;
+function shuffleUtaTimer(){
+ let i=Math.floor(Math.random()*utaTimerImages.length);
+ if(i===lastUtaTimerImage)i=(i+1+Math.floor(Math.random()*(utaTimerImages.length-1)))%utaTimerImages.length;
+ let q=Math.floor(Math.random()*utaTimerQuotes.length);
+ if(q===lastUtaTimerQuote)q=(q+1+Math.floor(Math.random()*(utaTimerQuotes.length-1)))%utaTimerQuotes.length;
+ lastUtaTimerImage=i;lastUtaTimerQuote=q;
+ $('utaTimerImage').src=utaTimerImages[i];
+ $('utaTimerQuote').textContent=utaTimerQuotes[q];
+}
+$('utaTimerShuffle').onclick=shuffleUtaTimer;
+$('utaTimerClose').onclick=()=>{$('utaTimerWidget').classList.add('hidden');$('utaTimerShow').classList.remove('hidden')};
+$('utaTimerShow').onclick=()=>{$('utaTimerShow').classList.add('hidden');$('utaTimerWidget').classList.remove('hidden')};
+shuffleUtaTimer();
 
 
 renderHistory();
