@@ -83,6 +83,18 @@ body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show{bo
 body[data-theme="midnight"] .uta-timer-widget,body[data-theme="midnight"] .uta-timer-show{box-shadow:0 12px 36px #0008}
 @media(max-width:600px){.uta-timer-widget{right:9px;bottom:9px;width:174px;padding:8px}.uta-timer-image{height:94px}.uta-timer-quote{font-size:10px;max-height:82px}.uta-timer-show{right:9px;bottom:9px}}
 
+
+/* Tsuchigomori drawing companion */
+.tsuchi-widget{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 36px);overflow:auto;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 70px #10182745;display:flex;flex-direction:column;gap:12px}
+.tsuchi-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--gold);font-size:13px;font-weight:750;letter-spacing:.04em}
+.tsuchi-subtitle{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:0}
+.tsuchi-image{display:block;width:100%;height:min(43vh,340px);min-height:190px;object-fit:contain;object-position:center;border-radius:14px;background:var(--bg)}
+.tsuchi-quote{margin:0;padding:4px 5px 2px;color:var(--ink);font-size:14px;line-height:1.85;text-align:center;white-space:pre-line}
+.tsuchi-actions{display:flex;justify-content:center;gap:9px}
+.tsuchi-actions .btn{min-width:145px}
+.tsuchi-show{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;border:1px solid var(--line);border-radius:30px;padding:13px 20px;background:var(--card);color:var(--ink);box-shadow:0 12px 36px #10182730;font-size:13px;font-weight:700}
+@media(max-width:600px){.tsuchi-widget{padding:11px;border-radius:17px;gap:9px}.tsuchi-image{height:34vh;min-height:160px}.tsuchi-quote{font-size:12px;line-height:1.7}.tsuchi-actions .btn{min-width:0;flex:1}}
+
 </style>
 </head>
 <body>
@@ -109,7 +121,17 @@ body[data-theme="midnight"] .uta-timer-widget,body[data-theme="midnight"] .uta-t
 
 </section>
 <section id="draw" class="card panel hidden"><div class="eyebrow">TODAY'S ART PROMPT</div><h2 class="serif">วันนี้วาดอะไรดีนะ?</h2><p class="desc">เลือกหมวดและอุปกรณ์ หรือปล่อยให้สุ่มทั้งหมดก็ได้</p>
-<div class="grid"><label class="field">หมวดภาพ<select id="drawCategory"><option value="all">สุ่มทุกหมวด</option><option>คน</option><option>สัตว์</option><option>สิ่งของ</option><option>สถานที่</option></select></label><label class="field">อุปกรณ์<select id="medium"><option value="all">สุ่มอุปกรณ์</option><option>สีน้ำ</option><option>สีไม้</option><option>ลายเส้น</option></select></label></div><button id="drawBtn" class="btn rose wide">✧ สุ่มโจทย์วาดรูป</button><div id="drawResult" class="grid hidden"></div><p class="hint">โจทย์จะมีทั้งหัวข้อภาพ เทคนิค และ Challenge เพื่อฝึก Gesture, Anatomy, Perspective, แสงเงา และพื้นผิวอย่างหลากหลาย</p></section>
+<div class="grid"><label class="field">หมวดภาพ<select id="drawCategory"><option value="all">สุ่มทุกหมวด</option><option>คน</option><option>สัตว์</option><option>สิ่งของ</option><option>สถานที่</option></select></label><label class="field">อุปกรณ์<select id="medium"><option value="all">สุ่มอุปกรณ์</option><option>สีน้ำ</option><option>สีไม้</option><option>ลายเส้น</option></select></label></div><button id="drawBtn" class="btn rose wide">✧ สุ่มโจทย์วาดรูป</button><div id="drawResult" class="grid hidden"></div><p class="hint">โจทย์จะมีทั้งหัวข้อภาพ เทคนิค และ Challenge เพื่อฝึก Gesture, Anatomy, Perspective, แสงเงา และพื้นผิวอย่างหลากหลาย</p>
+
+<div id="tsuchiWidget" class="tsuchi-widget" aria-live="polite">
+  <div class="tsuchi-head"><div>✦ Tsuchigomori's little study nook<div class="tsuchi-subtitle">สุ่มภาพและข้อความจากอาจารย์สึจิโกโมริ</div></div><button id="tsuchiClose" class="uta-icon-btn" type="button" aria-label="ซ่อนวิดเจ็ต">×</button></div>
+  <img id="tsuchiImage" class="tsuchi-image" src="https://i.pinimg.com/1200x/bb/98/f6/bb98f6340ff7515c5719fff1df019612.jpg" alt="ภาพตัวละคร Tsuchigomori">
+  <p id="tsuchiQuote" class="tsuchi-quote">他人と比べる必要なんてない。お前にはお前の歩幅があるだろう？<br>ไม่เห็นจำเป็นต้องเอาตัวเองไปเปรียบเทียบกับคนอื่นเลย เธอก็มีจังหวะก้าวเดินเป็นของตัวเองไม่ใช่หรือไง?</p>
+  <div class="tsuchi-actions"><button id="tsuchiShuffle" class="btn rose" type="button">✧ สุ่มภาพและคำพูด</button></div>
+</div>
+<button id="tsuchiShow" class="tsuchi-show hidden" type="button">✦ เรียกอาจารย์กลับมา</button>
+
+</section>
 <section id="write" class="card panel hidden"><div class="eyebrow">A SEED FOR A STORY</div><h2 class="serif">วันนี้จะเขียนเรื่องอะไรดี?</h2><p class="desc">สุ่มองค์ประกอบ 5 ส่วนมาผสมเป็นเมล็ดพันธุ์เรื่องเล่า</p><label class="field" style="margin-top:17px">ประเภทเรื่อง<select id="storyType"><option value="all">สุ่มทุกประเภท</option></select></label><button id="storyBtn" class="btn rose wide">✧ สร้างโจทย์เรื่องสั้น</button><div id="storyResult" class="grid hidden"></div><p class="hint">ไม่จำเป็นต้องใช้ทุกองค์ประกอบ ลองจับคู่สิ่งที่ขัดแย้งกัน หรือเปลี่ยนโจทย์หนึ่งชิ้นให้กลายเป็นจุดหักเหของเรื่อง</p>
 <div id="utaWidget" class="uta-widget" aria-live="polite">
   <div class="uta-widget-head"><span>✦ Uta's little corner</span><button id="utaClose" class="uta-icon-btn" type="button" aria-label="ซ่อนวิดเจ็ต">×</button></div>
@@ -291,6 +313,50 @@ $('utaTimerShuffle').onclick=shuffleUtaTimer;
 $('utaTimerClose').onclick=()=>{$('utaTimerWidget').classList.add('hidden');$('utaTimerShow').classList.remove('hidden')};
 $('utaTimerShow').onclick=()=>{$('utaTimerShow').classList.add('hidden');$('utaTimerWidget').classList.remove('hidden')};
 shuffleUtaTimer();
+
+
+
+const tsuchiImages=[
+'https://i.pinimg.com/1200x/bb/98/f6/bb98f6340ff7515c5719fff1df019612.jpg',
+'https://i.pinimg.com/1200x/72/b9/8c/72b98c9a646a4d52da4d2092b49213d3.jpg',
+'https://i.pinimg.com/736x/38/9b/11/389b11b538a984b590f4b4e0c986c4e4.jpg',
+'https://i.pinimg.com/736x/d1/08/91/d10891480b4ed923d7236a14f57cddd6.jpg',
+'https://i.pinimg.com/1200x/ed/dc/57/eddc572c7a45708cb524399c574b808e.jpg',
+'https://i.pinimg.com/736x/88/c9/63/88c963ed95d0e0d81ddca40985014b7b.jpg',
+'https://i.pinimg.com/1200x/d7/12/a3/d712a32c76a57fce43b979c4c4efd632.jpg',
+'https://i.pinimg.com/736x/2e/7f/5e/2e7f5e8696c399a5b90554b1f23bd318.jpg',
+'https://i.pinimg.com/1200x/ed/7f/f3/ed7ff377b08663d38705c71d8b8a11d6.jpg',
+'https://i.pinimg.com/1200x/0c/f3/46/0cf346fe2f5f571289223e0e688ac0aa.jpg',
+'https://i.pinimg.com/1200x/71/7a/6d/717a6d0bb8bacb67ab131dd1340d37cf.jpg',
+'https://i.pinimg.com/736x/a2/ef/26/a2ef26b250a0f8c675cbf580d67102e7.jpg',
+'https://i.pinimg.com/1200x/da/28/69/da286912f64320860722c6a41eeca375.jpg',
+'https://i.pinimg.com/1200x/79/8e/25/798e25de9b36126522853a910df1986c.jpg',
+'https://i.pinimg.com/1200x/10/be/98/10be98e3c76cd6f75d4df4fd59bbd863.jpg'
+];
+const tsuchiQuotes=[
+'「まだ起きてるのか？まったく、夜更かしは体に毒だぞ。」\nยังไม่นอนอีกเหรอ? ให้ตายสิ การนอนดึกน่ะไม่ดีต่อร่างกายหรอกนะ',
+'「ほう、今日はずいぶん熱心だな。……邪魔するつもりはないが、少しくらい休憩したらどうだ？」\nหืม? วันนี้ขยันผิดปกติเลยนี่นา ...ไม่ได้จะกวนนะ แต่พักสักหน่อยไม่ดีกว่าเหรอ?',
+'「他人と比べる必要なんてない。お前にはお前の歩幅があるだろう？」\nไม่เห็นจำเป็นต้องเอาตัวเองไปเปรียบเทียบกับคนอื่นเลย เธอก็มีจังหวะก้าวเดินเป็นของตัวเองไม่ใช่หรือไง?',
+'「よくやったじゃないか。俺は最初から、お前ならできると思っていたぞ。」\nทำได้ดีนี่นา ฉันคิดตั้งแต่แรกแล้วว่าเธอต้องทำได้',
+'「……まったく、お前といると退屈しないな。どうやら、俺もお前に惚れてしまったらしい。」\n...ให้ตายสิ อยู่กับเธอแล้วไม่เคยน่าเบื่อเลย ดูเหมือนว่าฉันเองก็คงตกหลุมรักเธอเข้าให้แล้วล่ะ',
+'「何度も言わせるな。……好きだよ。お前が思っているより、ずっとな。」\nอย่าให้ฉันต้องพูดซ้ำหลายครั้งสิ ...ฉันรักเธอ มากกว่าที่เธอคิดเสียอีก',
+'「無理に笑う必要はない。ここでは格好をつけなくていいんだ。話したくなったら聞いてやる。」\nไม่จำเป็นต้องฝืนยิ้มหรอก อยู่ตรงนี้ไม่ต้องทำตัวเข้มแข็งก็ได้ ถ้าอยากพูดเมื่อไหร่ ฉันจะฟังเอง',
+'「過去のことを悔やんでも仕方ない。だが、そこから何を学ぶかはお前次第だ。……まだ終わったわけじゃないだろう？」\nต่อให้เสียใจกับเรื่องในอดีตก็ไม่มีประโยชน์แล้ว แต่จะเรียนรู้อะไรจากมันก็ขึ้นอยู่กับเธอ ...มันยังไม่จบสักหน่อย จริงไหม?'
+];
+let lastTsuchiImage=-1,lastTsuchiQuote=-1;
+function shuffleTsuchi(){
+ let i=Math.floor(Math.random()*tsuchiImages.length);
+ if(i===lastTsuchiImage)i=(i+1+Math.floor(Math.random()*(tsuchiImages.length-1)))%tsuchiImages.length;
+ let q=Math.floor(Math.random()*tsuchiQuotes.length);
+ if(q===lastTsuchiQuote)q=(q+1+Math.floor(Math.random()*(tsuchiQuotes.length-1)))%tsuchiQuotes.length;
+ lastTsuchiImage=i;lastTsuchiQuote=q;
+ $('tsuchiImage').src=tsuchiImages[i];
+ $('tsuchiQuote').textContent=tsuchiQuotes[q];
+}
+$('tsuchiShuffle').onclick=shuffleTsuchi;
+$('tsuchiClose').onclick=()=>{$('tsuchiWidget').classList.add('hidden');$('tsuchiShow').classList.remove('hidden')};
+$('tsuchiShow').onclick=()=>{$('tsuchiShow').classList.add('hidden');$('tsuchiWidget').classList.remove('hidden')};
+shuffleTsuchi();
 
 
 renderHistory();
