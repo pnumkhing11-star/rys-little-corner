@@ -244,12 +244,28 @@ body[data-theme="midnight"] .footer{color:#aeb6c7}
  body[data-theme="midnight"] .welcome:before{inset:7px}
 }
 
+
+/* The Dreamer's quote banner */
+.welcome-quote{max-width:760px;font-size:clamp(20px,3.8vw,30px);line-height:1.55;margin:12px 0 8px;letter-spacing:.005em;transition:opacity .18s ease,transform .18s ease}
+.welcome-quote.is-changing{opacity:0;transform:translateY(5px)}
+.welcome-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.welcome-bottom .pills{margin-top:10px}
+.welcome-shuffle{position:relative;z-index:2;margin:10px 0 0;padding:9px 15px;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);font-size:11px;font-weight:750;box-shadow:0 4px 14px #10182712}
+.welcome-shuffle:hover{border-color:var(--gold);transform:translateY(-1px)}
+body[data-theme="academia"] .welcome-shuffle{background:#f4ead8;border-color:#bca98b;color:#60452f}
+body[data-theme="fantasy"] .welcome-shuffle{background:#fffaff;border-color:#d2c7e4;color:#65618d}
+body[data-theme="midnight"] .welcome-shuffle{background:linear-gradient(135deg,#35445f,#24344e);border-color:#b99b68;color:#f1dfbd;box-shadow:inset 0 0 0 1px #d8c18d22,0 5px 16px #050b1855}
+body[data-theme="midnight"] .welcome-quote{color:#f0e5d4;text-shadow:0 2px 18px #c6a56a22}
+body[data-theme="academia"] .welcome-quote{color:#493a2c}
+body[data-theme="fantasy"] .welcome-quote{color:#49445f}
+@media(max-width:600px){.welcome-bottom{align-items:flex-start}.welcome-shuffle{margin-top:8px}.welcome-quote{font-size:clamp(18px,5vw,24px);max-width:100%}}
+
 </style>
 </head>
 <body>
 <main class="wrap">
 <header class="top"><div class="brand"><div class="logo">☕</div><div><div class="eyebrow">RY'S LITTLE CORNER</div><h1 class="serif">มุมเล็กๆของ RY</h1><p class="sub">A little place to create, learn, and breathe.</p></div></div><label class="theme-control" for="themeSelect"><span>✦ Theme</span><select id="themeSelect" aria-label="เลือกธีมหน้าเว็บ"><option value="cozy">Cozy Minimal</option><option value="academia">Dark Academia</option><option value="fantasy">Dreamy Fantasy</option><option value="midnight">Midnight Castle</option></select></label></header>
-<section class="card welcome"><div class="eyebrow">A SOFT PLACE TO LAND</div><h2 class="serif">Take it slow. Make something.</h2><p>วันนี้ไม่ต้องเก่งที่สุดก็ได้ แค่ได้เริ่มต้นทำอะไรเพื่อตัวเองสักนิด ก็ถือว่าเป็นวันที่ดีแล้ว ♡</p><div class="pills"><span class="pill">✦ Focus</span><span class="pill">✎ Create</span><span class="pill">♡ Learn</span></div></section>
+<section class="card welcome"><div class="eyebrow">A SOFT PLACE TO LAND · A QUOTE FOR YOUR JOURNEY</div><h2 class="serif welcome-quote" id="welcomeQuote" aria-live="polite">You are a creator. Keep building your dreams.</h2><p>หยิบถ้อยคำสักประโยคติดตัวไปด้วย แล้วค่อย ๆ เดินไปในจังหวะของตัวเอง ♡</p><div class="welcome-bottom"><div class="pills"><span class="pill">✦ Focus</span><span class="pill">✎ Create</span><span class="pill">♡ Learn</span></div><button class="btn welcome-shuffle" id="welcomeShuffle" type="button">✧ สุ่ม Quote ใหม่</button></div></section>
 <nav class="nav" aria-label="เมนูหลัก"><button class="active" data-tab="timer">☑ To-do List</button><button data-tab="draw">✎ วาดรูป</button><button data-tab="write">▤ งานเขียน</button><button data-tab="learn">文 ภาษา</button><button data-tab="daily">✧ วันนี้ทำอะไร</button><button data-tab="challenge">♡ Challenge</button></nav>
 <section id="timer" class="card panel">
 <div class="eyebrow">A LITTLE STEP AT A TIME</div><h2 class="serif">My To-do List</h2><p class="desc">เขียนสิ่งที่อยากทำไว้ทีละข้อ แล้วค่อย ๆ ติ๊กเมื่อทำเสร็จ ♡</p>
@@ -417,6 +433,46 @@ $('challengeBtn').onclick=()=>{
   saveHistory('Challenge: '+task);
 };
 $('challengeCount').textContent='มีชาเลนท์ทั้งหมด '+challenges.length+' แบบ · สุ่มใหม่ได้เรื่อย ๆ';
+
+const welcomeQuotes=[
+  "You are a creator. Keep building your dreams.",
+  "Let go of the past.",
+  "Love them for who they are, not for who you want them to be.",
+  "The person who masters himself through self-control and discipline is truly undefeatable.",
+  "Don't let your mind bully you.",
+  "Old ways won't open new doors.",
+  "Where focus goes, energy flows.",
+  "Be valuable, not available.",
+  "Be the person you once needed.",
+  "Overthinking can ruin a good thing.",
+  "Do it even if it scares you.",
+  "It's you vs. you.",
+  "Who in the world am I? Ah, that's the great puzzle.",
+  "I wonder if I've been changed in the night? Let me think: was I the same when I got up this morning? I almost think I can remember feeling a little different.",
+  "It's no use going back to yesterday, because I was a different person then.",
+  "We're all mad here.",
+  "Why, the best way to explain it is to do it.",
+  "Begin at the beginning ... and go on till you come to the end: then stop.",
+  "And what is the use of a book ... without pictures or conversation?",
+  "I don’t see how he can ever finish, if he doesn’t begin.",
+  "A dream is not reality but who's to say which is which?",
+  "Sometimes, I've believed as many as six impossible things before breakfast.",
+  "All the world is made of faith, and trust, and pixie dust.",
+  "Stars are beautiful, but they may not take part in anything, they must just look on forever.",
+  "Dreams do come true, if only we wish hard enough."
+];
+let lastWelcomeQuote=-1;
+function shuffleWelcomeQuote(){
+  const quoteEl=$('welcomeQuote');
+  if(!quoteEl)return;
+  let index=Math.floor(Math.random()*welcomeQuotes.length);
+  if(welcomeQuotes.length>1&&index===lastWelcomeQuote)index=(index+1+Math.floor(Math.random()*(welcomeQuotes.length-1)))%welcomeQuotes.length;
+  lastWelcomeQuote=index;
+  quoteEl.classList.add('is-changing');
+  window.setTimeout(()=>{quoteEl.textContent=welcomeQuotes[index];quoteEl.classList.remove('is-changing')},160);
+}
+$('welcomeShuffle').addEventListener('click',shuffleWelcomeQuote);
+shuffleWelcomeQuote();
 
 const themeSelect=$('themeSelect');
 const validThemes=['cozy','academia','fantasy','midnight'];
