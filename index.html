@@ -116,6 +116,18 @@ body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show,bo
 .timer-dock-clock{text-align:center;padding:12px 0 8px}.timer-dock-clock small{display:block;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.12em}.timer-dock-clock .digits{font-size:48px;line-height:1.12}.timer-dock-clock p{font-size:10px;color:var(--muted);margin:5px 0}.timer-dock .progress{margin:4px 0 10px;height:5px}.timer-dock-actions{gap:6px}.timer-dock-actions .btn{padding:8px 11px;font-size:11px}
 .todo-form{display:flex;gap:9px;margin:22px 0 14px}.todo-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:var(--card);color:var(--ink);outline:none}.todo-form input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #b86d781c}.todo-form button{white-space:nowrap;margin:0}.todo-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:11px;margin:10px 0}.todo-clear{font-size:10px;padding:7px 10px}.todo-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}.todo-item{display:flex;align-items:center;gap:10px;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:var(--card)}.todo-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--rose);flex:0 0 auto}.todo-item-text{flex:1;min-width:0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.todo-item.done .todo-item-text{text-decoration:line-through;color:var(--muted);opacity:.75}.todo-delete{border:0;background:transparent;color:var(--muted);font-size:18px;padding:2px 5px}.todo-empty{padding:25px 12px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:13px}
 @media(max-width:600px){.timer-dock{right:10px;bottom:10px;width:245px;padding:10px;border-radius:17px}.timer-dock-clock .digits{font-size:42px}.todo-form{flex-direction:column}.todo-form button{width:100%}.todo-summary{align-items:flex-start}}
+
+/* Timer completion character popup */
+.timer-finish-overlay{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:20px;background:#101827b8;backdrop-filter:blur(7px)}
+.timer-finish-overlay.hidden{display:none}
+.timer-finish-card{position:relative;width:min(420px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:18px;border:1px solid var(--gold);border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px #0006;text-align:center;animation:timerFinishIn .24s ease-out}
+.timer-finish-card img{display:block;width:100%;height:min(58vh,520px);object-fit:contain;object-position:center;border-radius:15px;background:var(--bg)}
+.timer-finish-kicker{margin:5px 0 10px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.timer-finish-title{margin:15px 0 5px;font-family:Georgia,serif;font-size:clamp(25px,6vw,32px);font-weight:600;color:var(--ink)}
+.timer-finish-character{margin:0 0 14px;color:var(--muted);font-size:12px}
+.timer-finish-close{width:100%;padding:12px 18px;border:1px solid var(--gold);border-radius:13px;background:var(--gold);color:#fff;font:inherit;font-weight:750;cursor:pointer}
+@keyframes timerFinishIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.timer-finish-card{animation:none}}
 </style>
 </head>
 <body>
@@ -185,6 +197,16 @@ body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show,bo
     <div class="actions timer-dock-actions"><button id="startPause" class="btn primary">▶ เริ่ม</button><button id="reset" class="btn">↺</button><button id="skip" class="btn hidden">ข้ามช่วง</button></div>
   </div>
 </aside>
+
+<div id="timerFinishOverlay" class="timer-finish-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="timerFinishTitle">
+  <div class="timer-finish-card">
+    <div class="timer-finish-kicker">✦ A little pause ✦</div>
+    <img id="timerFinishImage" src="" alt="ภาพคาแร็กเตอร์ที่มาแจ้งว่าหมดเวลาแล้ว">
+    <h2 id="timerFinishTitle" class="timer-finish-title">หมดเวลาแล้วนะ</h2>
+    <p id="timerFinishCharacter" class="timer-finish-character"></p>
+    <button id="timerFinishClose" class="timer-finish-close" type="button">ปิดหน้าต่าง</button>
+  </div>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 const choose=a=>a[Math.floor(Math.random()*a.length)];
@@ -233,7 +255,7 @@ const format=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padSta
 function paintTimer(){$('digits').textContent=format(remaining);$('progressBar').style.width=(total?remaining/total*100:0)+'%';$('startPause').textContent=running?'Ⅱ พักก่อน':'▶ เริ่ม';$('phaseLabel').textContent=mode==='normal'?'READY WHEN YOU ARE':phase==='focus'?'FOCUS TIME':phase==='short'?'SHORT BREAK':'LONG BREAK';$('timerNote').textContent=mode==='pomo'?(phase==='focus'?'รอบที่ '+cycle+' · ค่อยๆ โฟกัสนะ ♡':'พักสายตาและยืดเส้นกัน'):'ทุกนาทีเป็นเวลาของคุณ'}
 function stop(){running=false;if(interval)clearInterval(interval);interval=null;paintTimer()}
 function setTime(s){stop();remaining=Math.max(1,s);total=remaining;paintTimer()}
-function finishPhase(){stop();if(mode==='pomo'){if(phase==='focus'){phase=cycle%Math.max(1,+$('cycles').value)===0?'long':'short';remaining=(phase==='long'?+$('longMin').value:+$('shortMin').value)*60}else{if(phase==='long')cycle=1;else cycle++;phase='focus';remaining=+$('focusMin').value*60}total=remaining;paintTimer()}if('Notification'in window&&Notification.permission==='granted')new Notification('มุมเล็กๆของ RY',{body:'หมดเวลาแล้ว พักสักหน่อยนะ ♡'})}
+function finishPhase(){stop();if(mode==='pomo'){if(phase==='focus'){phase=cycle%Math.max(1,+$('cycles').value)===0?'long':'short';remaining=(phase==='long'?+$('longMin').value:+$('shortMin').value)*60}else{if(phase==='long')cycle=1;else cycle++;phase='focus';remaining=+$('focusMin').value*60}total=remaining;paintTimer()}showTimerFinished();if('Notification'in window&&Notification.permission==='granted')new Notification('มุมเล็กๆของ RY',{body:'หมดเวลาแล้ว พักสักหน่อยนะ ♡'})}
 function tick(){remaining=Math.max(0,remaining-1);paintTimer();if(remaining===0)finishPhase()}
 function start(){if(running)return;if(remaining<=0){if(mode==='pomo'){phase='focus';cycle=1;setTime(+$('focusMin').value*60)}else setTime(+$('normalMin').value*60+ +$('normalSec').value)}running=true;paintTimer();interval=setInterval(tick,1000);if('Notification'in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{})}
 $('startPause').onclick=()=>running?stop():start();$('reset').onclick=()=>{if(mode==='normal')setTime(+$('normalMin').value*60+ +$('normalSec').value);else{phase='focus';cycle=1;setTime(+$('focusMin').value*60)}};
@@ -412,6 +434,24 @@ const focusCharacters={
  tsuchi:{name:'Tsuchigomori · สึจิโกโมริ',images:tsuchiImages,quotes:tsuchiQuotes,lastImage:-1,lastQuote:-1},
  shamane:{name:'Shamane · Шамане',images:shamaneImages,quotes:shamaneQuotes,lastImage:-1,lastQuote:-1}
 };
+const timerCompletionCharacters=[
+ {name:'Uta · อูตะ',images:[...utaImages,...utaTimerImages]},
+ {name:'Tsuchigomori · สึจิโกโมริ',images:tsuchiImages},
+ {name:'Shamane · ชามาเน่',images:shamaneImages}
+];
+let lastTimerCompletionCharacter=-1;
+function showTimerFinished(){
+ let characterIndex=Math.floor(Math.random()*timerCompletionCharacters.length);
+ if(timerCompletionCharacters.length>1&&characterIndex===lastTimerCompletionCharacter)characterIndex=(characterIndex+1+Math.floor(Math.random()*(timerCompletionCharacters.length-1)))%timerCompletionCharacters.length;
+ lastTimerCompletionCharacter=characterIndex;
+ const character=timerCompletionCharacters[characterIndex];
+ $('timerFinishImage').src=choose(character.images);
+ $('timerFinishCharacter').textContent=character.name;
+ $('timerFinishOverlay').classList.remove('hidden');
+ $('timerFinishClose').focus();
+}
+$('timerFinishClose').onclick=()=>{$('timerFinishOverlay').classList.add('hidden');$('timerFinishImage').src=''};
+
 let activeFocusCharacter='uta';
 function pickCharacterImage(){
  const c=focusCharacters[activeFocusCharacter];let i=Math.floor(Math.random()*c.images.length);
