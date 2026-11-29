@@ -73,6 +73,18 @@ body[data-theme="midnight"] .theme-control select{background:#202d43;color:#e8e2
 .tsuchi-actions .btn{min-width:145px}
 body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show,body[data-theme="midnight"] .tsuchi-widget,body[data-theme="midnight"] .tsuchi-show{box-shadow:0 12px 36px #0008}
 
+/* Shamane's spacious daily companion banner */
+.shamane-daily-banner{position:relative;margin:28px auto 24px;padding:20px;width:min(940px,100%);min-height:330px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(125deg,var(--card),var(--bg));box-shadow:0 14px 38px #10182716;display:grid;grid-template-columns:minmax(230px,42%) 1fr;gap:24px;align-items:center}
+.shamane-daily-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--gold);font-size:13px;font-weight:750;letter-spacing:.04em}
+.shamane-daily-image{display:block;width:100%;height:290px;object-fit:contain;object-position:center;border-radius:17px;background:var(--bg)}
+.shamane-daily-copy{min-width:0;display:flex;flex-direction:column;gap:14px}
+.shamane-daily-name{font-family:Georgia,serif;font-size:25px;color:var(--ink);font-weight:700}
+.shamane-daily-quote{font-size:14px;line-height:1.95;color:var(--ink);white-space:pre-line;margin:0}
+.shamane-daily-controls{display:flex;flex-wrap:wrap;gap:9px}
+.shamane-daily-controls .btn{flex:1;min-width:120px;padding:10px 14px;font-size:12px}
+.shamane-daily-show{display:block;margin:18px auto 24px;padding:13px 22px;border:1px solid var(--line);border-radius:28px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700;box-shadow:0 8px 25px #10182720}
+@media(max-width:600px){.shamane-daily-banner{grid-template-columns:1fr;padding:13px;gap:13px;margin:20px auto;min-height:0}.shamane-daily-head{grid-column:1}.shamane-daily-image{height:300px}.shamane-daily-name{text-align:center;font-size:22px}.shamane-daily-quote{font-size:13px}.shamane-daily-controls .btn{min-width:0}}
+
 /* Character rotation banner on the focus page */
 .character-banner{position:relative;margin:24px auto 8px;padding:14px;width:min(760px,100%);border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 10px 30px #10182718;display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:14px;align-items:center}
 .character-banner-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--gold);font-size:12px;font-weight:750}
@@ -141,7 +153,15 @@ body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show,bo
 </section>
 <section id="learn" class="card panel hidden"><div class="eyebrow">LANGUAGE OF THE DAY</div><h2 class="serif">วันนี้เรียนภาษาอะไรดี?</h2><p class="desc">จีนหรืออังกฤษ เลือกให้แล้วค่อยๆ เรียนกัน</p><button id="languageBtn" class="btn rose wide">✧ สุ่มภาษาให้ฉัน</button><div id="languageResult" class="language hidden"></div><p class="hint">วันละ 15-20 นาทีก็พอ อ่าน คัดประโยค หรือฝึกออกเสียงนิดหน่อย ความสม่ำเสมอสำคัญกว่าการฝืนตัวเอง</p></section>
 
-<section id="daily" class="card panel hidden"><div class="eyebrow">A LITTLE PLAN FOR TODAY</div><h2 class="serif">วันนี้ทำอะไรดีนะ?</h2><p class="desc">ถ้าวันนี้ยังเลือกไม่ถูก ให้มุมเล็ก ๆ ช่วยเลือกกิจกรรมฝึกทักษะให้สักอย่าง</p><div id="dailyResult" class="result full" style="margin-top:18px"><small>YOUR DAILY PICK</small><strong>กดปุ่มด้านล่างเพื่อสุ่มกิจกรรม ♡</strong></div><button id="dailyBtn" class="btn rose wide">✧ สุ่มกิจกรรมวันนี้</button><p class="hint">สุ่มจากวาดรูป เขียนนิยาย ทบทวนบทเรียน และเรียนภาษา จะทำตามทั้งหมดหรือปรับให้เข้ากับพลังงานวันนี้ก็ได้</p></section>
+<section id="daily" class="card panel hidden"><div class="eyebrow">A LITTLE PLAN FOR TODAY</div><h2 class="serif">วันนี้ทำอะไรดีนะ?</h2><p class="desc">ถ้าวันนี้ยังเลือกไม่ถูก ให้มุมเล็ก ๆ ช่วยเลือกกิจกรรมฝึกทักษะให้สักอย่าง</p>
+<div id="shamaneDailyBanner" class="shamane-daily-banner" aria-live="polite">
+  <div class="shamane-daily-head"><span>✦ A little visit from Shamane</span><button id="shamaneDailyClose" class="uta-icon-btn" type="button" aria-label="ซ่อนแบนเนอร์">×</button></div>
+  <img id="shamaneDailyImage" class="shamane-daily-image" src="https://i.pinimg.com/736x/4b/1b/89/4b1b8915e17276d718aa55241600b88f.jpg" alt="Shamane">
+  <div class="shamane-daily-copy"><div class="shamane-daily-name">Shamane · Шамане</div><p id="shamaneDailyQuote" class="shamane-daily-quote"></p>
+  <div class="shamane-daily-controls"><button id="shamaneDailyImagePick" class="btn" type="button">สุ่มภาพ</button><button id="shamaneDailyQuotePick" class="btn" type="button">สุ่มคำพูด</button></div></div>
+</div>
+<button id="shamaneDailyShow" class="shamane-daily-show hidden" type="button">✦ จะไปหาShamaneมั้ย</button>
+<div id="dailyResult" class="result full" style="margin-top:18px"><small>YOUR DAILY PICK</small><strong>กดปุ่มด้านล่างเพื่อสุ่มกิจกรรม ♡</strong></div><button id="dailyBtn" class="btn rose wide">✧ สุ่มกิจกรรมวันนี้</button><p class="hint">สุ่มจากวาดรูป เขียนนิยาย ทบทวนบทเรียน และเรียนภาษา จะทำตามทั้งหมดหรือปรับให้เข้ากับพลังงานวันนี้ก็ได้</p></section>
 <section id="challenge" class="card panel hidden"><div class="eyebrow">TINY SKILL QUESTS</div><h2 class="serif">ชาเลนท์เล็ก ๆ ของวันนี้</h2><p class="desc">ภารกิจฝึกทักษะที่พาเราออกจากโหมดเดิมนิดหน่อย มีทั้งในบ้านและนอกบ้าน</p><div id="challengeResult" class="result full" style="margin-top:18px"><small>YOUR NEXT LITTLE QUEST</small><strong>พร้อมรับภารกิจเล็ก ๆ หรือยัง?</strong></div><button id="challengeBtn" class="btn rose wide">♡ สุ่มชาเลนท์ให้ฉัน</button><p id="challengeCount" class="hint">มีชาเลนท์ทั้งหมด 24 แบบ · สุ่มใหม่ได้เรื่อย ๆ</p></section>
 <details class="card history"><summary>บันทึกโจทย์ที่สุ่มล่าสุด <span id="historyCount">(0)</span></summary><ul id="historyList"></ul><button id="clearHistory" class="btn">ล้างประวัติ</button></details>
 <footer class="footer"><span>Made for slow days & bright ideas · ♡</span><span id="todayCount">ทุกอย่างเริ่มจากหนึ่งไอเดีย</span></footer>
@@ -327,9 +347,33 @@ const tsuchiQuotes=[
 '「無理に笑う必要はない。ここでは格好をつけなくていいんだ。話したくなったら聞いてやる。」\nไม่จำเป็นต้องฝืนยิ้มหรอก อยู่ตรงนี้ไม่ต้องทำตัวเข้มแข็งก็ได้ ถ้าอยากพูดเมื่อไหร่ ฉันจะฟังเอง',
 '「過去のことを悔やんでも仕方ない。だが、そこから何を学ぶかはお前次第だ。……まだ終わったわけじゃないだろう？」\nต่อให้เสียใจกับเรื่องในอดีตก็ไม่มีประโยชน์แล้ว แต่จะเรียนรู้อะไรจากมันก็ขึ้นอยู่กับเธอ ...มันยังไม่จบสักหน่อย จริงไหม?'
 ];
+const shamaneImages=[
+'https://i.pinimg.com/736x/4b/1b/89/4b1b8915e17276d718aa55241600b88f.jpg',
+'https://i.pinimg.com/736x/1c/e9/c0/1ce9c02992ec52b5e186e1ae0493ad77.jpg',
+'https://i.pinimg.com/736x/4c/45/a8/4c45a843a6f4dbdb111e1a516430889c.jpg',
+'https://i.pinimg.com/1200x/b9/7c/17/b97c17c73d3c7d0550f6806135a2303a.jpg',
+'https://i.pinimg.com/736x/7c/cf/28/7ccf2803be1fcf29574757ac74798013.jpg',
+'https://i.pinimg.com/736x/fc/32/e7/fc32e7358e5363e932b96cc6d34b9bfe.jpg',
+'https://i.pinimg.com/1200x/99/28/27/992827821109628fde65713ff2ee2a5a.jpg',
+'https://i.pinimg.com/1200x/bc/b9/5e/bcb95ea398c5b7b72b4f074154dfbc7e.jpg',
+'https://i.pinimg.com/736x/6c/0f/98/6c0f98466a1280bf389c0b72a6ae610b.jpg',
+'https://i.pinimg.com/736x/05/fe/d3/05fed36b315ecb4ef0e8bdf15c31c737.jpg'
+];
+const shamaneQuotes=[
+'Well, well! You\'re awake early, my friend. Come, let\'s have some tea together. The morning air is wonderful today!\nโอ้ วันนี้ตื่นเช้านี่นาที่รัก! มาสิ มาดื่มชาด้วยกัน อากาศตอนเช้าวันนี้ดีมากเลยนะ!',
+'What\'s that you\'re drawing? A bird? Hmm, not bad! Though I think the little fellow would look even better with a pair of wings!\nกำลังวาดอะไรอยู่น่ะ? นกเหรอ? อืม ไม่เลวเลย! แต่ฉันคิดว่าเจ้าตัวเล็กนี่คงดูดีกว่านี้อีกถ้ามีปีกสักคู่!',
+'Take your time, my friend. Even the tallest tree needs years to grow. There\'s no need to rush your own journey.\nค่อย ๆ เป็นค่อย ๆ ไปเถอะที่รัก แม้แต่ต้นไม้ที่สูงที่สุดก็ยังต้องใช้เวลาหลายปีกว่าจะเติบโต ไม่จำเป็นต้องเร่งรีบกับเส้นทางของตัวเองหรอก',
+'Ha! Look at you! You\'ve come such a long way. I knew there was something special about you, my friend!\nฮ่า! ดูเธอเข้าสิ! มาไกลขนาดนี้แล้วนะ ฉันรู้อยู่แล้วว่าเธอมีอะไรพิเศษอยู่ในตัว ที่รัก!',
+'You know, I\'ve wandered through countless mountains and valleys, but somehow, I always find myself wanting to return to you.\nรู้ไหม ฉันเดินทางผ่านภูเขาและหุบเขามานับไม่ถ้วน แต่ไม่รู้ทำไม สุดท้ายฉันกลับพบว่าตัวเองอยากกลับมาหาเธอเสมอ',
+'Your curiosity, your stubbornness, even those little moments when you doubt yourself. I love all of them. You\'re wonderfully you, my dear.\nความช่างสงสัย ความดื้อรั้นของเธอ แม้แต่ช่วงเวลาเล็ก ๆ ที่เธอไม่มั่นใจในตัวเอง ฉันก็รักทั้งหมดนั่นแหละ เธอเป็นตัวเองได้อย่างงดงามจริง ๆ ที่รัก',
+'Come, sit with me for a while. You don\'t have to accomplish anything today. Even the wild beasts rest beneath the trees.\nมาสิ มานั่งกับฉันสักพัก วันนี้เธอไม่จำเป็นต้องทำอะไรให้สำเร็จเลย แม้แต่สัตว์ป่าเองก็ยังต้องพักใต้ร่มไม้',
+'Ah, my friend... Don\'t be so harsh on yourself. A wounded creature is still worthy of love, and so are you.\nโธ่ ที่รัก... อย่าเข้มงวดกับตัวเองนักเลย ต่อให้เป็นสิ่งมีชีวิตที่บาดเจ็บ มันก็ยังคู่ควรกับความรัก และเธอเองก็เช่นกัน',
+'Easy now, easy! Don\'t move too much. Let me take a look. I\'ve dealt with far more troublesome beasts than this, you know!\nใจเย็นก่อน ใจเย็น! อย่าเพิ่งขยับมากนัก ให้ฉันดูหน่อย ฉันเคยรับมือกับสัตว์ที่รับมือยากกว่านี้มาเยอะเลยนะ รู้ไหม!'
+];
 const focusCharacters={
  uta:{name:'Uta · อูตะ',images:utaTimerImages,quotes:utaTimerQuotes,lastImage:-1,lastQuote:-1},
- tsuchi:{name:'Tsuchigomori · สึจิโกโมริ',images:tsuchiImages,quotes:tsuchiQuotes,lastImage:-1,lastQuote:-1}
+ tsuchi:{name:'Tsuchigomori · สึจิโกโมริ',images:tsuchiImages,quotes:tsuchiQuotes,lastImage:-1,lastQuote:-1},
+ shamane:{name:'Shamane · Шамане',images:shamaneImages,quotes:shamaneQuotes,lastImage:-1,lastQuote:-1}
 };
 let activeFocusCharacter='uta';
 function pickCharacterImage(){
@@ -351,8 +395,26 @@ $('characterPick').onclick=()=>{const choices=Object.keys(focusCharacters).filte
 $('characterImagePick').onclick=pickCharacterImage;
 $('characterQuotePick').onclick=pickCharacterQuote;
 $('characterBannerClose').onclick=()=>{$('characterBanner').classList.add('hidden');$('characterBannerShow').classList.remove('hidden')};
+$('characterBannerShow').textContent='✦ จะไปหาShamaneมั้ย';
 $('characterBannerShow').onclick=()=>{$('characterBannerShow').classList.add('hidden');$('characterBanner').classList.remove('hidden')};
 setFocusCharacter('uta');
+const shamaneDailyState={image:-1,quote:-1};
+function pickShamaneDailyImage(){
+ let i=Math.floor(Math.random()*shamaneImages.length);
+ if(shamaneImages.length>1&&i===shamaneDailyState.image)i=(i+1+Math.floor(Math.random()*(shamaneImages.length-1)))%shamaneImages.length;
+ shamaneDailyState.image=i;$('shamaneDailyImage').src=shamaneImages[i];
+}
+function pickShamaneDailyQuote(){
+ let i=Math.floor(Math.random()*shamaneQuotes.length);
+ if(shamaneQuotes.length>1&&i===shamaneDailyState.quote)i=(i+1+Math.floor(Math.random()*(shamaneQuotes.length-1)))%shamaneQuotes.length;
+ shamaneDailyState.quote=i;$('shamaneDailyQuote').textContent=shamaneQuotes[i];
+}
+$('shamaneDailyImagePick').onclick=pickShamaneDailyImage;
+$('shamaneDailyQuotePick').onclick=pickShamaneDailyQuote;
+$('shamaneDailyClose').onclick=()=>{$('shamaneDailyBanner').classList.add('hidden');$('shamaneDailyShow').classList.remove('hidden')};
+$('shamaneDailyShow').onclick=()=>{$('shamaneDailyShow').classList.add('hidden');$('shamaneDailyBanner').classList.remove('hidden')};
+pickShamaneDailyImage();pickShamaneDailyQuote();
+
 
 
 let lastTsuchiImage=-1,lastTsuchiQuote=-1;
