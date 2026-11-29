@@ -57,6 +57,18 @@ body[data-theme="midnight"] .history ul{color:#c0c5d0}
 body[data-theme="midnight"] .theme-control select{background:#202d43;color:#e8e2e7;border-color:#45536a}
 @media(max-width:600px){.top{flex-wrap:wrap}.theme-control{width:100%;justify-content:flex-start}.theme-control select{flex:1;max-width:none}}
 
+
+/* Small floating writing companion */
+.uta-widget{position:fixed;right:22px;bottom:22px;z-index:20;width:clamp(190px,22vw,238px);padding:10px;background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 36px #10182730;display:flex;flex-direction:column;gap:8px}
+.uta-widget-head{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.04em}
+.uta-icon-btn{border:0;background:transparent;color:var(--muted);font-size:19px;line-height:1;padding:0 3px}
+.uta-image{width:100%;height:112px;object-fit:cover;object-position:center 28%;border-radius:10px;background:var(--line)}
+.uta-quote{font-size:11px;line-height:1.65;color:var(--ink);margin:0;max-height:105px;overflow:auto;white-space:pre-line}
+.uta-shuffle{padding:8px 10px;font-size:11px;width:100%}
+.uta-show{position:fixed;right:22px;bottom:22px;z-index:20;border:1px solid var(--line);border-radius:24px;padding:10px 14px;background:var(--card);color:var(--ink);box-shadow:0 8px 25px #10182725;font-size:11px;font-weight:700}
+body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show{box-shadow:0 12px 36px #0008}
+@media(max-width:600px){.uta-widget{right:10px;bottom:10px;width:188px}.uta-image{height:92px}.uta-show{right:10px;bottom:10px}}
+
 </style>
 </head>
 <body>
@@ -74,7 +86,15 @@ body[data-theme="midnight"] .theme-control select{background:#202d43;color:#e8e2
 </section>
 <section id="draw" class="card panel hidden"><div class="eyebrow">TODAY'S ART PROMPT</div><h2 class="serif">วันนี้วาดอะไรดีนะ?</h2><p class="desc">เลือกหมวดและอุปกรณ์ หรือปล่อยให้สุ่มทั้งหมดก็ได้</p>
 <div class="grid"><label class="field">หมวดภาพ<select id="drawCategory"><option value="all">สุ่มทุกหมวด</option><option>คน</option><option>สัตว์</option><option>สิ่งของ</option><option>สถานที่</option></select></label><label class="field">อุปกรณ์<select id="medium"><option value="all">สุ่มอุปกรณ์</option><option>สีน้ำ</option><option>สีไม้</option><option>ลายเส้น</option></select></label></div><button id="drawBtn" class="btn rose wide">✧ สุ่มโจทย์วาดรูป</button><div id="drawResult" class="grid hidden"></div><p class="hint">โจทย์จะมีทั้งหัวข้อภาพ เทคนิค และ Challenge เพื่อฝึก Gesture, Anatomy, Perspective, แสงเงา และพื้นผิวอย่างหลากหลาย</p></section>
-<section id="write" class="card panel hidden"><div class="eyebrow">A SEED FOR A STORY</div><h2 class="serif">วันนี้จะเขียนเรื่องอะไรดี?</h2><p class="desc">สุ่มองค์ประกอบ 5 ส่วนมาผสมเป็นเมล็ดพันธุ์เรื่องเล่า</p><label class="field" style="margin-top:17px">ประเภทเรื่อง<select id="storyType"><option value="all">สุ่มทุกประเภท</option></select></label><button id="storyBtn" class="btn rose wide">✧ สร้างโจทย์เรื่องสั้น</button><div id="storyResult" class="grid hidden"></div><p class="hint">ไม่จำเป็นต้องใช้ทุกองค์ประกอบ ลองจับคู่สิ่งที่ขัดแย้งกัน หรือเปลี่ยนโจทย์หนึ่งชิ้นให้กลายเป็นจุดหักเหของเรื่อง</p></section>
+<section id="write" class="card panel hidden"><div class="eyebrow">A SEED FOR A STORY</div><h2 class="serif">วันนี้จะเขียนเรื่องอะไรดี?</h2><p class="desc">สุ่มองค์ประกอบ 5 ส่วนมาผสมเป็นเมล็ดพันธุ์เรื่องเล่า</p><label class="field" style="margin-top:17px">ประเภทเรื่อง<select id="storyType"><option value="all">สุ่มทุกประเภท</option></select></label><button id="storyBtn" class="btn rose wide">✧ สร้างโจทย์เรื่องสั้น</button><div id="storyResult" class="grid hidden"></div><p class="hint">ไม่จำเป็นต้องใช้ทุกองค์ประกอบ ลองจับคู่สิ่งที่ขัดแย้งกัน หรือเปลี่ยนโจทย์หนึ่งชิ้นให้กลายเป็นจุดหักเหของเรื่อง</p>
+<div id="utaWidget" class="uta-widget" aria-live="polite">
+  <div class="uta-widget-head"><span>✦ Uta's little corner</span><button id="utaClose" class="uta-icon-btn" type="button" aria-label="ซ่อนวิดเจ็ต">×</button></div>
+  <img id="utaImage" class="uta-image" src="https://i.pinimg.com/1200x/63/a1/d1/63a1d13a3ac25a2352a4b94f15c4fb6e.jpg" alt="ภาพตัวละครอูตะ">
+  <p id="utaQuote" class="uta-quote">ยังนั่งจ้องหน้ากระดาษเปล่าอยู่เหรอ? ส่งมันมาให้ฉันดูสิ… บางทีเรื่องที่เธออยากเล่าอาจเริ่มจากประโยคเดียวก็ได้</p>
+  <button id="utaShuffle" class="btn uta-shuffle" type="button">↻ สุ่มภาพและคำพูด</button>
+</div>
+<button id="utaShow" class="uta-show hidden" type="button">✦ เรียกอูตะกลับมา</button>
+</section>
 <section id="learn" class="card panel hidden"><div class="eyebrow">LANGUAGE OF THE DAY</div><h2 class="serif">วันนี้เรียนภาษาอะไรดี?</h2><p class="desc">จีนหรืออังกฤษ เลือกให้แล้วค่อยๆ เรียนกัน</p><button id="languageBtn" class="btn rose wide">✧ สุ่มภาษาให้ฉัน</button><div id="languageResult" class="language hidden"></div><p class="hint">วันละ 15-20 นาทีก็พอ อ่าน คัดประโยค หรือฝึกออกเสียงนิดหน่อย ความสม่ำเสมอสำคัญกว่าการฝืนตัวเอง</p></section>
 
 <section id="daily" class="card panel hidden"><div class="eyebrow">A LITTLE PLAN FOR TODAY</div><h2 class="serif">วันนี้ทำอะไรดีนะ?</h2><p class="desc">ถ้าวันนี้ยังเลือกไม่ถูก ให้มุมเล็ก ๆ ช่วยเลือกกิจกรรมฝึกทักษะให้สักอย่าง</p><div id="dailyResult" class="result full" style="margin-top:18px"><small>YOUR DAILY PICK</small><strong>กดปุ่มด้านล่างเพื่อสุ่มกิจกรรม ♡</strong></div><button id="dailyBtn" class="btn rose wide">✧ สุ่มกิจกรรมวันนี้</button><p class="hint">สุ่มจากวาดรูป เขียนนิยาย ทบทวนบทเรียน และเรียนภาษา จะทำตามทั้งหมดหรือปรับให้เข้ากับพลังงานวันนี้ก็ได้</p></section>
@@ -169,6 +189,35 @@ function applyTheme(theme){
 }
 themeSelect.addEventListener('change',()=>applyTheme(themeSelect.value));
 applyTheme(localStorage.getItem('ryCornerTheme')||'cozy');
+
+const utaImages=[
+'https://i.pinimg.com/1200x/63/a1/d1/63a1d13a3ac25a2352a4b94f15c4fb6e.jpg',
+'https://i.pinimg.com/originals/05/b0/af/05b0afcbe3b1e60d6b7929be6050bfb5.gif',
+'https://i.pinimg.com/736x/20/ac/e5/20ace54f8549b2e1ef9ccfe5bd9c9992.jpg'
+];
+const utaQuotes=[
+'ยังนั่งจ้องหน้ากระดาษเปล่าอยู่เหรอ? ส่งมันมาให้ฉันดูสิ… บางทีเรื่องที่เธออยากเล่าอาจเริ่มจากประโยคเดียวก็ได้',
+'「何から書けばいいか分からない？ じゃあ、いちばん気になるところから始めればいいよ。」\n\nไม่รู้จะเริ่มตรงไหนเหรอ? งั้นเริ่มจากฉากที่เธออยากเขียนที่สุดก่อนสิ ไม่จำเป็นต้องเริ่มจากหน้าแรกสักหน่อย',
+'「休んでもいいんじゃない？ 壊れるまで頑張るのは、あまり面白くないよ。」\n\nพักบ้างก็ได้นะ ฝืนจนตัวเองพังน่ะ ไม่เห็นจะน่าสนุกตรงไหนเลย',
+'「へえ、書けたんだ。見せてよ。……ふふ、ちゃんと最後まで書いたんだね。」\n\nหืม เขียนจบแล้วเหรอ? ขออ่านหน่อยสิ …หึ ทำจนจบจริง ๆ ด้วย เก่งนี่',
+'「まだ完成していないからって、価値がないわけじゃない。」\n\nงานที่ยังไม่เสร็จไม่ได้แปลว่าไม่มีค่านะ เธอแค่ยังอยู่ระหว่างสร้างมันขึ้นมาเท่านั้นเอง',
+'「今日はここまででもいいよ。また明日、続きを見せて。」\n\nวันนี้ทำได้เท่านี้ก็พอแล้ว พรุ่งนี้ค่อยกลับมาเล่าต่อให้ฉันฟังก็ได้'
+];
+let lastUtaImage=-1,lastUtaQuote=-1;
+function shuffleUta(){
+ let imageIndex=Math.floor(Math.random()*utaImages.length);
+ if(utaImages.length>1&&imageIndex===lastUtaImage)imageIndex=(imageIndex+1+Math.floor(Math.random()*(utaImages.length-1)))%utaImages.length;
+ let quoteIndex=Math.floor(Math.random()*utaQuotes.length);
+ if(utaQuotes.length>1&&quoteIndex===lastUtaQuote)quoteIndex=(quoteIndex+1+Math.floor(Math.random()*(utaQuotes.length-1)))%utaQuotes.length;
+ lastUtaImage=imageIndex;lastUtaQuote=quoteIndex;
+ $('utaImage').src=utaImages[imageIndex];
+ $('utaQuote').textContent=utaQuotes[quoteIndex];
+}
+$('utaShuffle').onclick=shuffleUta;
+$('utaClose').onclick=()=>{$('utaWidget').classList.add('hidden');$('utaShow').classList.remove('hidden')};
+$('utaShow').onclick=()=>{$('utaShow').classList.add('hidden');$('utaWidget').classList.remove('hidden')};
+shuffleUta();
+
 
 renderHistory();
 paintTimer();
