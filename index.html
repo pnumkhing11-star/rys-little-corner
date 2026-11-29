@@ -58,42 +58,41 @@ body[data-theme="midnight"] .theme-control select{background:#202d43;color:#e8e2
 @media(max-width:600px){.top{flex-wrap:wrap}.theme-control{width:100%;justify-content:flex-start}.theme-control select{flex:1;max-width:none}}
 
 
-/* Small floating writing companion */
-.uta-widget{position:fixed;right:22px;bottom:22px;z-index:20;width:clamp(190px,22vw,238px);padding:10px;background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:0 12px 36px #10182730;display:flex;flex-direction:column;gap:8px}
-.uta-widget-head{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.04em}
-.uta-icon-btn{border:0;background:transparent;color:var(--muted);font-size:19px;line-height:1;padding:0 3px}
-.uta-image{width:100%;height:112px;object-fit:cover;object-position:center 28%;border-radius:10px;background:var(--line)}
-.uta-quote{font-size:11px;line-height:1.65;color:var(--ink);margin:0;max-height:105px;overflow:auto;white-space:pre-line}
-.uta-shuffle{padding:8px 10px;font-size:11px;width:100%}
-.uta-show{position:fixed;right:22px;bottom:22px;z-index:20;border:1px solid var(--line);border-radius:24px;padding:10px 14px;background:var(--card);color:var(--ink);box-shadow:0 8px 25px #10182725;font-size:11px;font-weight:700}
-body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show{box-shadow:0 12px 36px #0008}
-@media(max-width:600px){.uta-widget{right:10px;bottom:10px;width:188px}.uta-image{height:92px}.uta-show{right:10px;bottom:10px}}
+/* Centered character companions */
+.uta-widget,.tsuchi-widget{position:relative;left:auto;top:auto;transform:none;z-index:2;width:min(560px,100%);max-height:none;margin:22px auto 8px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 16px 48px #10182725;display:flex;flex-direction:column;gap:12px}
+.uta-widget-head,.tsuchi-head{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--gold);font-size:13px;font-weight:750;letter-spacing:.03em}
+.uta-icon-btn{border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;padding:0 4px}
+.uta-image{display:block;width:100%;height:min(43vh,340px);min-height:190px;object-fit:contain;object-position:center;border-radius:14px;background:var(--bg)}
+.uta-quote{font-size:14px;line-height:1.85;color:var(--ink);margin:0;text-align:center;white-space:pre-line}
+.uta-shuffle{padding:9px 14px;font-size:12px;width:100%}
+.uta-show,.tsuchi-show{display:block;margin:18px auto 8px;position:relative;left:auto;top:auto;transform:none;z-index:2;border:1px solid var(--line);border-radius:28px;padding:12px 20px;background:var(--card);color:var(--ink);box-shadow:0 8px 25px #10182720;font-size:12px;font-weight:700}
+.tsuchi-subtitle{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:0}
+.tsuchi-image{display:block;width:100%;height:min(43vh,340px);min-height:190px;object-fit:contain;object-position:center;border-radius:14px;background:var(--bg)}
+.tsuchi-quote{margin:0;padding:4px 5px 2px;color:var(--ink);font-size:14px;line-height:1.85;text-align:center;white-space:pre-line}
+.tsuchi-actions{display:flex;justify-content:center;gap:9px}
+.tsuchi-actions .btn{min-width:145px}
+body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show,body[data-theme="midnight"] .tsuchi-widget,body[data-theme="midnight"] .tsuchi-show{box-shadow:0 12px 36px #0008}
 
-
-/* Uta's tiny focus companion */
-.uta-timer-widget{position:fixed;right:20px;bottom:20px;z-index:25;width:clamp(178px,20vw,218px);padding:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 36px #10182730;display:flex;flex-direction:column;gap:8px}
-.uta-timer-head{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.04em}
-.uta-timer-image{display:block;width:100%;height:128px;object-fit:cover;object-position:center 28%;border-radius:11px;background:var(--line)}
-.uta-timer-quote{font-size:11px;line-height:1.65;color:var(--ink);margin:0;max-height:112px;overflow:auto;white-space:pre-line}
-.uta-timer-actions{display:flex;align-items:center;gap:6px}
-.uta-timer-actions .btn{flex:1;padding:8px 7px;font-size:10px}
-.uta-timer-source{font-size:9px;color:var(--muted);text-align:center;text-decoration:none}
-.uta-timer-source:hover{text-decoration:underline;color:var(--rose)}
-.uta-timer-show{position:fixed;right:20px;bottom:20px;z-index:25;border:1px solid var(--line);border-radius:24px;padding:10px 14px;background:var(--card);color:var(--ink);box-shadow:0 8px 25px #10182725;font-size:11px;font-weight:700}
-body[data-theme="midnight"] .uta-timer-widget,body[data-theme="midnight"] .uta-timer-show{box-shadow:0 12px 36px #0008}
-@media(max-width:600px){.uta-timer-widget{right:9px;bottom:9px;width:174px;padding:8px}.uta-timer-image{height:94px}.uta-timer-quote{font-size:10px;max-height:82px}.uta-timer-show{right:9px;bottom:9px}}
+/* Character rotation banner on the focus page */
+.character-banner{position:relative;margin:24px auto 8px;padding:14px;width:min(760px,100%);border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 10px 30px #10182718;display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:14px;align-items:center}
+.character-banner-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--gold);font-size:12px;font-weight:750}
+.character-banner-image{width:100%;height:170px;object-fit:contain;border-radius:13px;background:var(--bg)}
+.character-banner-copy{min-width:0;display:flex;flex-direction:column;gap:9px}
+.character-banner-name{font-family:Georgia,serif;font-size:18px;color:var(--ink);font-weight:700}
+.character-banner-quote{font-size:12px;line-height:1.75;color:var(--ink);white-space:pre-line;margin:0}
+.character-banner-controls{display:flex;flex-wrap:wrap;gap:7px}
+.character-banner-controls .btn{flex:1;min-width:100px;padding:8px 9px;font-size:10px}
+.character-banner-show{display:block;margin:18px auto 8px;padding:11px 18px;border:1px solid var(--line);border-radius:25px;background:var(--card);color:var(--ink);font-size:12px;font-weight:700;box-shadow:0 8px 25px #10182720}
+@media(max-width:600px){.uta-widget,.tsuchi-widget{padding:11px;border-radius:17px;gap:9px}.uta-image,.tsuchi-image{height:34vh;min-height:160px}.uta-quote,.tsuchi-quote{font-size:12px;line-height:1.7}.character-banner{grid-template-columns:1fr;padding:11px;gap:10px}.character-banner-head{grid-column:1}.character-banner-image{height:210px}.character-banner-name{text-align:center}.character-banner-controls .btn{min-width:0}}
 
 
 /* Tsuchigomori drawing companion */
-.tsuchi-widget{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 36px);overflow:auto;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 22px 70px #10182745;display:flex;flex-direction:column;gap:12px}
 .tsuchi-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--gold);font-size:13px;font-weight:750;letter-spacing:.04em}
 .tsuchi-subtitle{font-size:10px;color:var(--muted);font-weight:400;letter-spacing:0}
 .tsuchi-image{display:block;width:100%;height:min(43vh,340px);min-height:190px;object-fit:contain;object-position:center;border-radius:14px;background:var(--bg)}
 .tsuchi-quote{margin:0;padding:4px 5px 2px;color:var(--ink);font-size:14px;line-height:1.85;text-align:center;white-space:pre-line}
 .tsuchi-actions{display:flex;justify-content:center;gap:9px}
 .tsuchi-actions .btn{min-width:145px}
-.tsuchi-show{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;border:1px solid var(--line);border-radius:30px;padding:13px 20px;background:var(--card);color:var(--ink);box-shadow:0 12px 36px #10182730;font-size:13px;font-weight:700}
-@media(max-width:600px){.tsuchi-widget{padding:11px;border-radius:17px;gap:9px}.tsuchi-image{height:34vh;min-height:160px}.tsuchi-quote{font-size:12px;line-height:1.7}.tsuchi-actions .btn{min-width:0;flex:1}}
 
 </style>
 </head>
@@ -110,14 +109,13 @@ body[data-theme="midnight"] .uta-timer-widget,body[data-theme="midnight"] .uta-t
 <div class="timer"><small id="phaseLabel">READY WHEN YOU ARE</small><div id="digits" class="digits">25:00</div><p id="timerNote">ทุกนาทีเป็นเวลาของคุณ</p></div><div class="progress"><span id="progressBar"></span></div>
 <div class="actions"><button id="startPause" class="btn primary">▶ เริ่ม</button><button id="reset" class="btn">↺ เริ่มใหม่</button><button id="skip" class="btn hidden">ข้ามช่วง →</button></div>
 
-<div id="utaTimerWidget" class="uta-timer-widget" aria-live="polite">
-  <div class="uta-timer-head"><span>♡ Uta's focus corner</span><button id="utaTimerClose" class="uta-icon-btn" type="button" aria-label="ซ่อนวิดเจ็ต">×</button></div>
-  <img id="utaTimerImage" class="uta-timer-image" src="https://i.pinimg.com/736x/11/ef/55/11ef5564503b793b4a833bdae517bbfb.jpg" alt="ภาพตัวละครอูตะ">
-  <p id="utaTimerQuote" class="uta-timer-quote">เริ่มจับเวลาเถอะ ฉันจะนั่งเป็นเพื่อนตรงนี้เอง</p>
-  <div class="uta-timer-actions"><button id="utaTimerShuffle" class="btn" type="button">↻ สุ่มใหม่</button></div>
-  <a class="uta-timer-source" href="https://www.pinterest.com/pin/788904059773027543/" target="_blank" rel="noopener noreferrer">ดูภาพอูตะเพิ่มเติม ↗</a>
+<div id="characterBanner" class="character-banner" aria-live="polite">
+  <div class="character-banner-head"><span>✦ A little company for your focus time</span><button id="characterBannerClose" class="uta-icon-btn" type="button" aria-label="ซ่อนแบนเนอร์">×</button></div>
+  <img id="characterBannerImage" class="character-banner-image" src="https://i.pinimg.com/736x/11/ef/55/11ef5564503b793b4a833bdae517bbfb.jpg" alt="ภาพตัวละคร">
+  <div class="character-banner-copy"><div id="characterBannerName" class="character-banner-name">Uta · อูตะ</div><p id="characterBannerQuote" class="character-banner-quote">เริ่มจับเวลาเถอะ ฉันจะนั่งเป็นเพื่อนตรงนี้เอง</p>
+  <div class="character-banner-controls"><button id="characterPick" class="btn" type="button">สุ่มคาแร็กเตอร์</button><button id="characterImagePick" class="btn" type="button">สุ่มภาพ</button><button id="characterQuotePick" class="btn" type="button">สุ่มคำพูด</button></div></div>
 </div>
-<button id="utaTimerShow" class="uta-timer-show hidden" type="button">♡ เรียกอูตะกลับมา</button>
+<button id="characterBannerShow" class="character-banner-show hidden" type="button">✦ เรียกพวกเขามา</button>
 
 </section>
 <section id="draw" class="card panel hidden"><div class="eyebrow">TODAY'S ART PROMPT</div><h2 class="serif">วันนี้วาดอะไรดีนะ?</h2><p class="desc">เลือกหมวดและอุปกรณ์ หรือปล่อยให้สุ่มทั้งหมดก็ได้</p>
@@ -139,7 +137,7 @@ body[data-theme="midnight"] .uta-timer-widget,body[data-theme="midnight"] .uta-t
   <p id="utaQuote" class="uta-quote">ยังนั่งจ้องหน้ากระดาษเปล่าอยู่เหรอ? ส่งมันมาให้ฉันดูสิ… บางทีเรื่องที่เธออยากเล่าอาจเริ่มจากประโยคเดียวก็ได้</p>
   <button id="utaShuffle" class="btn uta-shuffle" type="button">↻ สุ่มภาพและคำพูด</button>
 </div>
-<button id="utaShow" class="uta-show hidden" type="button">✦ เรียกอูตะกลับมา</button>
+<button id="utaShow" class="uta-show hidden" type="button">✦ ไป HySy ArtMask Studio</button>
 </section>
 <section id="learn" class="card panel hidden"><div class="eyebrow">LANGUAGE OF THE DAY</div><h2 class="serif">วันนี้เรียนภาษาอะไรดี?</h2><p class="desc">จีนหรืออังกฤษ เลือกให้แล้วค่อยๆ เรียนกัน</p><button id="languageBtn" class="btn rose wide">✧ สุ่มภาษาให้ฉัน</button><div id="languageResult" class="language hidden"></div><p class="hint">วันละ 15-20 นาทีก็พอ อ่าน คัดประโยค หรือฝึกออกเสียงนิดหน่อย ความสม่ำเสมอสำคัญกว่าการฝืนตัวเอง</p></section>
 
@@ -299,20 +297,32 @@ const utaTimerQuotes=[
 'อย่าหายไปโดยไม่บอกกันสิ ฉันไม่ชอบต้องตามหาอะไรที่สำคัญ',
 'ฉันไม่ได้บอกว่าเธอเป็นคนโปรดสักหน่อย… แค่ยังไม่อยากให้ใครมาแย่งที่ตรงนี้ไปเท่านั้นเอง'
 ];
-let lastUtaTimerImage=-1,lastUtaTimerQuote=-1;
-function shuffleUtaTimer(){
- let i=Math.floor(Math.random()*utaTimerImages.length);
- if(i===lastUtaTimerImage)i=(i+1+Math.floor(Math.random()*(utaTimerImages.length-1)))%utaTimerImages.length;
- let q=Math.floor(Math.random()*utaTimerQuotes.length);
- if(q===lastUtaTimerQuote)q=(q+1+Math.floor(Math.random()*(utaTimerQuotes.length-1)))%utaTimerQuotes.length;
- lastUtaTimerImage=i;lastUtaTimerQuote=q;
- $('utaTimerImage').src=utaTimerImages[i];
- $('utaTimerQuote').textContent=utaTimerQuotes[q];
+const focusCharacters={
+ uta:{name:'Uta · อูตะ',images:utaTimerImages,quotes:utaTimerQuotes,lastImage:-1,lastQuote:-1},
+ tsuchi:{name:'Tsuchigomori · สึจิโกโมริ',images:tsuchiImages,quotes:tsuchiQuotes,lastImage:-1,lastQuote:-1}
+};
+let activeFocusCharacter='uta';
+function pickCharacterImage(){
+ const c=focusCharacters[activeFocusCharacter];let i=Math.floor(Math.random()*c.images.length);
+ if(c.images.length>1&&i===c.lastImage)i=(i+1+Math.floor(Math.random()*(c.images.length-1)))%c.images.length;
+ c.lastImage=i;$('characterBannerImage').src=c.images[i];
+ $('characterBannerImage').alt='ภาพตัวละคร'+c.name;
 }
-$('utaTimerShuffle').onclick=shuffleUtaTimer;
-$('utaTimerClose').onclick=()=>{$('utaTimerWidget').classList.add('hidden');$('utaTimerShow').classList.remove('hidden')};
-$('utaTimerShow').onclick=()=>{$('utaTimerShow').classList.add('hidden');$('utaTimerWidget').classList.remove('hidden')};
-shuffleUtaTimer();
+function pickCharacterQuote(){
+ const c=focusCharacters[activeFocusCharacter];let q=Math.floor(Math.random()*c.quotes.length);
+ if(c.quotes.length>1&&q===c.lastQuote)q=(q+1+Math.floor(Math.random()*(c.quotes.length-1)))%c.quotes.length;
+ c.lastQuote=q;$('characterBannerQuote').textContent=c.quotes[q];
+}
+function setFocusCharacter(key){
+ activeFocusCharacter=key;const c=focusCharacters[key];
+ $('characterBannerName').textContent=c.name;pickCharacterImage();pickCharacterQuote();
+}
+$('characterPick').onclick=()=>setFocusCharacter(activeFocusCharacter==='uta'?'tsuchi':'uta');
+$('characterImagePick').onclick=pickCharacterImage;
+$('characterQuotePick').onclick=pickCharacterQuote;
+$('characterBannerClose').onclick=()=>{$('characterBanner').classList.add('hidden');$('characterBannerShow').classList.remove('hidden')};
+$('characterBannerShow').onclick=()=>{$('characterBannerShow').classList.add('hidden');$('characterBanner').classList.remove('hidden')};
+setFocusCharacter('uta');
 
 
 
