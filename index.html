@@ -106,21 +106,31 @@ body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show,bo
 .tsuchi-actions{display:flex;justify-content:center;gap:9px}
 .tsuchi-actions .btn{min-width:145px}
 
+
+/* Persistent floating focus timer */
+.timer-dock{position:fixed;right:18px;bottom:18px;z-index:50;width:min(310px,calc(100vw - 24px));padding:12px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);box-shadow:0 14px 42px #10182735;backdrop-filter:blur(12px)}
+.timer-dock-head{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--gold);font-size:12px;font-weight:800;letter-spacing:.04em}
+.timer-dock-toggle{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);font-size:18px;line-height:1}
+.timer-dock-body{display:block}.timer-dock.collapsed .timer-dock-body{display:none}.timer-dock-mode{margin-top:10px}.timer-dock-mode button{padding:7px;font-size:11px}
+.timer-dock-settings{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px;align-items:end}.timer-dock-settings .field{font-size:10px;gap:4px}.timer-dock-settings .field input{padding:7px 8px;font-size:12px}.timer-dock-set{grid-column:1/-1;padding:7px;font-size:11px}
+.timer-dock-clock{text-align:center;padding:12px 0 8px}.timer-dock-clock small{display:block;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.12em}.timer-dock-clock .digits{font-size:48px;line-height:1.12}.timer-dock-clock p{font-size:10px;color:var(--muted);margin:5px 0}.timer-dock .progress{margin:4px 0 10px;height:5px}.timer-dock-actions{gap:6px}.timer-dock-actions .btn{padding:8px 11px;font-size:11px}
+.todo-form{display:flex;gap:9px;margin:22px 0 14px}.todo-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:var(--card);color:var(--ink);outline:none}.todo-form input:focus{border-color:var(--rose);box-shadow:0 0 0 3px #b86d781c}.todo-form button{white-space:nowrap;margin:0}.todo-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:11px;margin:10px 0}.todo-clear{font-size:10px;padding:7px 10px}.todo-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}.todo-item{display:flex;align-items:center;gap:10px;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:var(--card)}.todo-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--rose);flex:0 0 auto}.todo-item-text{flex:1;min-width:0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.todo-item.done .todo-item-text{text-decoration:line-through;color:var(--muted);opacity:.75}.todo-delete{border:0;background:transparent;color:var(--muted);font-size:18px;padding:2px 5px}.todo-empty{padding:25px 12px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:13px}
+@media(max-width:600px){.timer-dock{right:10px;bottom:10px;width:245px;padding:10px;border-radius:17px}.timer-dock-clock .digits{font-size:42px}.todo-form{flex-direction:column}.todo-form button{width:100%}.todo-summary{align-items:flex-start}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header class="top"><div class="brand"><div class="logo">☕</div><div><div class="eyebrow">RY'S LITTLE CORNER</div><h1 class="serif">มุมเล็กๆของ RY</h1><p class="sub">A little place to create, learn, and breathe.</p></div></div><label class="theme-control" for="themeSelect"><span>✦ Theme</span><select id="themeSelect" aria-label="เลือกธีมหน้าเว็บ"><option value="cozy">Cozy Minimal</option><option value="academia">Dark Academia</option><option value="fantasy">Dreamy Fantasy</option><option value="midnight">Midnight Castle</option></select></label></header>
 <section class="card welcome"><div class="eyebrow">A SOFT PLACE TO LAND</div><h2 class="serif">Take it slow. Make something.</h2><p>วันนี้ไม่ต้องเก่งที่สุดก็ได้ แค่ได้เริ่มต้นทำอะไรเพื่อตัวเองสักนิด ก็ถือว่าเป็นวันที่ดีแล้ว ♡</p><div class="pills"><span class="pill">✦ Focus</span><span class="pill">✎ Create</span><span class="pill">♡ Learn</span></div></section>
-<nav class="nav" aria-label="เมนูหลัก"><button class="active" data-tab="timer">◷ จับเวลา</button><button data-tab="draw">✎ วาดรูป</button><button data-tab="write">▤ งานเขียน</button><button data-tab="learn">文 ภาษา</button><button data-tab="daily">✧ วันนี้ทำอะไร</button><button data-tab="challenge">♡ Challenge</button></nav>
+<nav class="nav" aria-label="เมนูหลัก"><button class="active" data-tab="timer">☑ To-do List</button><button data-tab="draw">✎ วาดรูป</button><button data-tab="write">▤ งานเขียน</button><button data-tab="learn">文 ภาษา</button><button data-tab="daily">✧ วันนี้ทำอะไร</button><button data-tab="challenge">♡ Challenge</button></nav>
 <section id="timer" class="card panel">
-<div class="eyebrow">A LITTLE FOCUS TIME</div><h2 class="serif">เวลาเล็กๆของเรา</h2><p class="desc">จับเวลาได้ตามใจ ไม่ต้องสร้าง To-do list ก่อน ♡</p>
-<div class="mode"><button class="active" data-mode="normal">จับเวลาทั่วไป</button><button data-mode="pomo">Pomodoro</button></div>
-<div id="normalSettings" class="grid"><label class="field">นาที<input id="normalMin" type="number" min="0" max="999" value="25"></label><label class="field">วินาที<input id="normalSec" type="number" min="0" max="59" value="0"></label><button id="setNormal" class="btn wide" style="grid-column:1/-1;margin-top:0">ตั้งเวลานี้</button></div>
-<div id="pomoSettings" class="grid four hidden"><label class="field">Focus (นาที)<input id="focusMin" type="number" min="1" max="300" value="25"></label><label class="field">พักสั้น<input id="shortMin" type="number" min="1" max="120" value="5"></label><label class="field">พักยาว<input id="longMin" type="number" min="1" max="180" value="15"></label><label class="field">พักยาวทุกๆ<input id="cycles" type="number" min="1" max="12" value="4"></label><button id="setPomo" class="btn wide" style="grid-column:1/-1;margin-top:0">ใช้การตั้งค่านี้</button></div>
-<div class="timer"><small id="phaseLabel">READY WHEN YOU ARE</small><div id="digits" class="digits">25:00</div><p id="timerNote">ทุกนาทีเป็นเวลาของคุณ</p></div><div class="progress"><span id="progressBar"></span></div>
-<div class="actions"><button id="startPause" class="btn primary">▶ เริ่ม</button><button id="reset" class="btn">↺ เริ่มใหม่</button><button id="skip" class="btn hidden">ข้ามช่วง →</button></div>
-
+<div class="eyebrow">A LITTLE STEP AT A TIME</div><h2 class="serif">My To-do List</h2><p class="desc">เขียนสิ่งที่อยากทำไว้ทีละข้อ แล้วค่อย ๆ ติ๊กเมื่อทำเสร็จ ♡</p>
+<form id="todoForm" class="todo-form">
+  <input id="todoInput" type="text" maxlength="180" placeholder="วันนี้อยากทำอะไรบ้าง..." aria-label="เพิ่มรายการที่ต้องทำ" required>
+  <button class="btn rose" type="submit">＋ เพิ่มรายการ</button>
+</form>
+<div class="todo-summary"><span id="todoProgress">0 รายการ</span><button id="todoClearDone" class="btn todo-clear" type="button">ลบรายการที่เสร็จแล้ว</button></div>
+<ul id="todoList" class="todo-list" aria-live="polite"></ul>
 <div id="characterBanner" class="character-banner" aria-live="polite">
   <div class="character-banner-head"><span>✦ A little company for your focus time</span><button id="characterBannerClose" class="uta-icon-btn" type="button" aria-label="ซ่อนแบนเนอร์">×</button></div>
   <img id="characterBannerImage" class="character-banner-image" src="https://i.pinimg.com/736x/11/ef/55/11ef5564503b793b4a833bdae517bbfb.jpg" alt="ภาพตัวละคร">
@@ -128,9 +138,7 @@ body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show,bo
   <div class="character-banner-controls"><button id="characterPick" class="btn" type="button">สุ่มคาแร็กเตอร์</button><button id="characterImagePick" class="btn" type="button">สุ่มภาพ</button><button id="characterQuotePick" class="btn" type="button">สุ่มคำพูด</button></div></div>
 </div>
 <button id="characterBannerShow" class="character-banner-show hidden" type="button">✦ เรียกพวกเขามา</button>
-
-</section>
-<section id="draw" class="card panel hidden"><div class="eyebrow">TODAY'S ART PROMPT</div><h2 class="serif">วันนี้วาดอะไรดีนะ?</h2><p class="desc">เลือกหมวดและอุปกรณ์ หรือปล่อยให้สุ่มทั้งหมดก็ได้</p>
+</section><section id="draw" class="card panel hidden"><div class="eyebrow">TODAY'S ART PROMPT</div><h2 class="serif">วันนี้วาดอะไรดีนะ?</h2><p class="desc">เลือกหมวดและอุปกรณ์ หรือปล่อยให้สุ่มทั้งหมดก็ได้</p>
 <div class="grid"><label class="field">หมวดภาพ<select id="drawCategory"><option value="all">สุ่มทุกหมวด</option><option>คน</option><option>สัตว์</option><option>สิ่งของ</option><option>สถานที่</option></select></label><label class="field">อุปกรณ์<select id="medium"><option value="all">สุ่มอุปกรณ์</option><option>สีน้ำ</option><option>สีไม้</option><option>ลายเส้น</option></select></label></div><button id="drawBtn" class="btn rose wide">✧ สุ่มโจทย์วาดรูป</button><div id="drawResult" class="grid hidden"></div><p class="hint">โจทย์จะมีทั้งหัวข้อภาพ เทคนิค และ Challenge เพื่อฝึก Gesture, Anatomy, Perspective, แสงเงา และพื้นผิวอย่างหลากหลาย</p>
 
 <div id="tsuchiWidget" class="tsuchi-widget" aria-live="polite">
@@ -166,6 +174,17 @@ body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show,bo
 <details class="card history"><summary>บันทึกโจทย์ที่สุ่มล่าสุด <span id="historyCount">(0)</span></summary><ul id="historyList"></ul><button id="clearHistory" class="btn">ล้างประวัติ</button></details>
 <footer class="footer"><span>Made for slow days & bright ideas · ♡</span><span id="todayCount">ทุกอย่างเริ่มจากหนึ่งไอเดีย</span></footer>
 </main>
+<aside id="timerDock" class="timer-dock" aria-label="วิจเจ็ตจับเวลา">
+  <div class="timer-dock-head"><span>◷ Focus Timer</span><button id="timerDockToggle" class="timer-dock-toggle" type="button" aria-label="ย่อวิจเจ็ต">−</button></div>
+  <div id="timerDockBody" class="timer-dock-body">
+    <div class="mode timer-dock-mode"><button class="active" data-mode="normal">ทั่วไป</button><button data-mode="pomo">Pomodoro</button></div>
+    <div id="normalSettings" class="timer-dock-settings"><label class="field">นาที<input id="normalMin" type="number" min="0" max="999" value="25"></label><label class="field">วินาที<input id="normalSec" type="number" min="0" max="59" value="0"></label><button id="setNormal" class="btn timer-dock-set">ตั้งเวลา</button></div>
+    <div id="pomoSettings" class="timer-dock-settings hidden"><label class="field">Focus<input id="focusMin" type="number" min="1" max="300" value="25"></label><label class="field">พักสั้น<input id="shortMin" type="number" min="1" max="120" value="5"></label><label class="field">พักยาว<input id="longMin" type="number" min="1" max="180" value="15"></label><label class="field">พักยาวทุกๆ< input id="cycles" type="number" min="1" max="12" value="4"></label><button id="setPomo" class="btn timer-dock-set">ใช้การตั้งค่านี้</button></div>
+    <div class="timer-dock-clock"><small id="phaseLabel">READY WHEN YOU ARE</small><div id="digits" class="digits">25:00</div><p id="timerNote">ทุกนาทีเป็นเวลาของคุณ</p></div>
+    <div class="progress"><span id="progressBar"></span></div>
+    <div class="actions timer-dock-actions"><button id="startPause" class="btn primary">▶ เริ่ม</button><button id="reset" class="btn">↺</button><button id="skip" class="btn hidden">ข้ามช่วง</button></div>
+  </div>
+</aside>
 <script>
 const $=id=>document.getElementById(id);
 const choose=a=>a[Math.floor(Math.random()*a.length)];
@@ -190,6 +209,24 @@ let history=JSON.parse(localStorage.getItem('ryCornerHistory')||'[]');
 function saveHistory(s){history.unshift(s);history=history.slice(0,30);localStorage.setItem('ryCornerHistory',JSON.stringify(history));renderHistory()}
 function renderHistory(){$('historyCount').textContent='('+history.length+')';$('todayCount').textContent=history.length?'มีไอเดียแล้ว '+history.length+' รายการ':'ทุกอย่างเริ่มจากหนึ่งไอเดีย';$('historyList').innerHTML=history.slice(0,12).map(x=>'<li>'+escapeHTML(x)+'</li>').join('')}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+// Personal To-do List
+let todoItems=[];
+try{todoItems=JSON.parse(localStorage.getItem('ryCornerTodos')||'[]');if(!Array.isArray(todoItems))todoItems=[]}catch(e){todoItems=[]}
+function saveTodos(){localStorage.setItem('ryCornerTodos',JSON.stringify(todoItems));renderTodos()}
+function renderTodos(){
+ const list=$('todoList');const done=todoItems.filter(x=>x.done).length;
+ $('todoProgress').textContent=todoItems.length?done+' / '+todoItems.length+' รายการเสร็จแล้ว':'0 รายการ';
+ if(!todoItems.length){list.innerHTML='<li class="todo-empty">ยังไม่มีรายการเลย ลองเพิ่มสิ่งเล็ก ๆ ที่อยากทำดูนะ ♡</li>';return}
+ list.innerHTML=todoItems.map((item,index)=>'<li class="todo-item '+(item.done?'done':'')+'"><input type="checkbox" data-todo-check="'+index+'" '+(item.done?'checked':'')+' aria-label="ทำรายการนี้เสร็จแล้ว"><span class="todo-item-text">'+escapeHTML(item.text)+'</span><button class="todo-delete" type="button" data-todo-delete="'+index+'" aria-label="ลบรายการ">×</button></li>').join('');
+}
+$('todoForm').addEventListener('submit',e=>{e.preventDefault();const value=$('todoInput').value.trim();if(!value)return;todoItems.push({text:value,done:false});$('todoInput').value='';saveTodos();$('todoInput').focus()});
+$('todoList').addEventListener('change',e=>{if(e.target.matches('[data-todo-check]')){const i=Number(e.target.dataset.todoCheck);if(todoItems[i]){todoItems[i].done=e.target.checked;saveTodos()}}});
+$('todoList').addEventListener('click',e=>{const b=e.target.closest('[data-todo-delete]');if(!b)return;todoItems.splice(Number(b.dataset.todoDelete),1);saveTodos()});
+$('todoClearDone').onclick=()=>{todoItems=todoItems.filter(x=>!x.done);saveTodos()};
+renderTodos();
+$('timerDockToggle').onclick=()=>{const dock=$('timerDock');const collapsed=dock.classList.toggle('collapsed');$('timerDockToggle').textContent=collapsed?'+':'−';$('timerDockToggle').setAttribute('aria-label',collapsed?'ขยายวิจเจ็ต':'ย่อวิจเจ็ต')};
+
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['timer','draw','write','learn','daily','challenge'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab))}));
 let mode='normal',remaining=1500,total=1500,running=false,interval=null,phase='focus',cycle=1;
 const format=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
