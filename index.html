@@ -158,9 +158,9 @@ body[data-theme="midnight"] .uta-widget,body[data-theme="midnight"] .uta-show,bo
   <div class="shamane-daily-head"><span>✦ A little visit from Shamane</span><button id="shamaneDailyClose" class="uta-icon-btn" type="button" aria-label="ซ่อนแบนเนอร์">×</button></div>
   <img id="shamaneDailyImage" class="shamane-daily-image" src="https://i.pinimg.com/736x/4b/1b/89/4b1b8915e17276d718aa55241600b88f.jpg" alt="Shamane">
   <div class="shamane-daily-copy"><div class="shamane-daily-name">Shamane · Шамане</div><p id="shamaneDailyQuote" class="shamane-daily-quote"></p>
-  <div class="shamane-daily-controls"><button id="shamaneDailyImagePick" class="btn" type="button">สุ่มภาพ</button><button id="shamaneDailyQuotePick" class="btn" type="button">สุ่มคำพูด</button></div></div>
+  <div class="shamane-daily-controls"><button id="shamaneDailyShuffle" class="btn rose" type="button">↻ สุ่มภาพและคำพูดพร้อมกัน</button></div></div>
 </div>
-<button id="shamaneDailyShow" class="shamane-daily-show hidden" type="button">✦ จะไปหาShamaneมั้ย</button>
+<button id="shamaneDailyShow" class="shamane-daily-show hidden" type="button">✦ ไปหาShamaneกันมั้ย</button>
 <div id="dailyResult" class="result full" style="margin-top:18px"><small>YOUR DAILY PICK</small><strong>กดปุ่มด้านล่างเพื่อสุ่มกิจกรรม ♡</strong></div><button id="dailyBtn" class="btn rose wide">✧ สุ่มกิจกรรมวันนี้</button><p class="hint">สุ่มจากวาดรูป เขียนนิยาย ทบทวนบทเรียน และเรียนภาษา จะทำตามทั้งหมดหรือปรับให้เข้ากับพลังงานวันนี้ก็ได้</p></section>
 <section id="challenge" class="card panel hidden"><div class="eyebrow">TINY SKILL QUESTS</div><h2 class="serif">ชาเลนท์เล็ก ๆ ของวันนี้</h2><p class="desc">ภารกิจฝึกทักษะที่พาเราออกจากโหมดเดิมนิดหน่อย มีทั้งในบ้านและนอกบ้าน</p><div id="challengeResult" class="result full" style="margin-top:18px"><small>YOUR NEXT LITTLE QUEST</small><strong>พร้อมรับภารกิจเล็ก ๆ หรือยัง?</strong></div><button id="challengeBtn" class="btn rose wide">♡ สุ่มชาเลนท์ให้ฉัน</button><p id="challengeCount" class="hint">มีชาเลนท์ทั้งหมด 24 แบบ · สุ่มใหม่ได้เรื่อย ๆ</p></section>
 <details class="card history"><summary>บันทึกโจทย์ที่สุ่มล่าสุด <span id="historyCount">(0)</span></summary><ul id="historyList"></ul><button id="clearHistory" class="btn">ล้างประวัติ</button></details>
@@ -395,7 +395,7 @@ $('characterPick').onclick=()=>{const choices=Object.keys(focusCharacters).filte
 $('characterImagePick').onclick=pickCharacterImage;
 $('characterQuotePick').onclick=pickCharacterQuote;
 $('characterBannerClose').onclick=()=>{$('characterBanner').classList.add('hidden');$('characterBannerShow').classList.remove('hidden')};
-$('characterBannerShow').textContent='✦ จะไปหาShamaneมั้ย';
+$('characterBannerShow').textContent='✦ ดูซิ๊ว่าใครมาหา';
 $('characterBannerShow').onclick=()=>{$('characterBannerShow').classList.add('hidden');$('characterBanner').classList.remove('hidden')};
 setFocusCharacter('uta');
 const shamaneDailyState={image:-1,quote:-1};
@@ -409,8 +409,7 @@ function pickShamaneDailyQuote(){
  if(shamaneQuotes.length>1&&i===shamaneDailyState.quote)i=(i+1+Math.floor(Math.random()*(shamaneQuotes.length-1)))%shamaneQuotes.length;
  shamaneDailyState.quote=i;$('shamaneDailyQuote').textContent=shamaneQuotes[i];
 }
-$('shamaneDailyImagePick').onclick=pickShamaneDailyImage;
-$('shamaneDailyQuotePick').onclick=pickShamaneDailyQuote;
+$('shamaneDailyShuffle').onclick=()=>{pickShamaneDailyImage();pickShamaneDailyQuote()};
 $('shamaneDailyClose').onclick=()=>{$('shamaneDailyBanner').classList.add('hidden');$('shamaneDailyShow').classList.remove('hidden')};
 $('shamaneDailyShow').onclick=()=>{$('shamaneDailyShow').classList.add('hidden');$('shamaneDailyBanner').classList.remove('hidden')};
 pickShamaneDailyImage();pickShamaneDailyQuote();
