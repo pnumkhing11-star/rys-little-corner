@@ -34,7 +34,7 @@
 <section id="learn" class="card panel hidden"><div class="eyebrow">LANGUAGE OF THE DAY</div><h2 class="serif">วันนี้เรียนภาษาอะไรดี?</h2><p class="desc">จีนหรืออังกฤษ เลือกให้แล้วค่อยๆ เรียนกัน</p><button id="languageBtn" class="btn rose wide">✧ สุ่มภาษาให้ฉัน</button><div id="languageResult" class="language hidden"></div><p class="hint">วันละ 15-20 นาทีก็พอ อ่าน คัดประโยค หรือฝึกออกเสียงนิดหน่อย ความสม่ำเสมอสำคัญกว่าการฝืนตัวเอง</p></section>
 
 <section id="daily" class="card panel hidden"><div class="eyebrow">A LITTLE PLAN FOR TODAY</div><h2 class="serif">วันนี้ทำอะไรดีนะ?</h2><p class="desc">ถ้าวันนี้ยังเลือกไม่ถูก ให้มุมเล็ก ๆ ช่วยเลือกกิจกรรมฝึกทักษะให้สักอย่าง</p><div id="dailyResult" class="result full" style="margin-top:18px"><small>YOUR DAILY PICK</small><strong>กดปุ่มด้านล่างเพื่อสุ่มกิจกรรม ♡</strong></div><button id="dailyBtn" class="btn rose wide">✧ สุ่มกิจกรรมวันนี้</button><p class="hint">สุ่มจากวาดรูป เขียนนิยาย ทบทวนบทเรียน และเรียนภาษา จะทำตามทั้งหมดหรือปรับให้เข้ากับพลังงานวันนี้ก็ได้</p></section>
-<section id="challenge" class="card panel hidden"><div class="eyebrow">TINY SKILL QUESTS</div><h2 class="serif">ชาเลนท์เล็ก ๆ ของวันนี้</h2><p class="desc">ภารกิจฝึกทักษะที่พาเราออกจากโหมดเดิมนิดหน่อย มีทั้งในบ้านและนอกบ้าน</p><div id="challengeResult" class="result full" style="margin-top:18px"><small>YOUR NEXT LITTLE QUEST</small><strong>พร้อมรับภารกิจเล็ก ๆ หรือยัง?</strong></div><button id="challengeBtn" class="btn rose wide">♡ สุ่มชาเลนท์ให้ฉัน</button><p id="challengeCount" class="hint">มีชาเลนท์ทั้งหมด 30 แบบ · สุ่มใหม่ได้เรื่อย ๆ</p></section>
+<section id="challenge" class="card panel hidden"><div class="eyebrow">TINY SKILL QUESTS</div><h2 class="serif">ชาเลนท์เล็ก ๆ ของวันนี้</h2><p class="desc">ภารกิจฝึกทักษะที่พาเราออกจากโหมดเดิมนิดหน่อย มีทั้งในบ้านและนอกบ้าน</p><div id="challengeResult" class="result full" style="margin-top:18px"><small>YOUR NEXT LITTLE QUEST</small><strong>พร้อมรับภารกิจเล็ก ๆ หรือยัง?</strong></div><button id="challengeBtn" class="btn rose wide">♡ สุ่มชาเลนท์ให้ฉัน</button><p id="challengeCount" class="hint">มีชาเลนท์ทั้งหมด 24 แบบ · สุ่มใหม่ได้เรื่อย ๆ</p></section>
 <details class="card history"><summary>บันทึกโจทย์ที่สุ่มล่าสุด <span id="historyCount">(0)</span></summary><ul id="historyList"></ul><button id="clearHistory" class="btn">ล้างประวัติ</button></details>
 <footer class="footer"><span>Made for slow days & bright ideas · ♡</span><span id="todayCount">ทุกอย่างเริ่มจากหนึ่งไอเดีย</span></footer>
 </main>
@@ -97,3 +97,25 @@ const dailyActivities=[
 {group:'เรียนภาษา',title:'คัดประโยค 5 ประโยค',detail:'เลือกจีนหรืออังกฤษ คัดพร้อมคำอ่าน/คำแปล แล้วอ่านออกเสียง'},
 {group:'เรียนภาษา',title:'ฝึกฟัง 10 นาที',detail:'ฟังคลิปสั้นหนึ่งคลิป จับคำหรือใจความที่ได้ยิน'},
 {group:'เรียนภาษา',title:'คำศัพท์ 5 คำ',detail:'จดความหมายและแต่งประโยคเองอย่างน้อย 2 ประโยค'}
+
+];
+$('dailyBtn').onclick=()=>{
+  const item=noRepeat(dailyActivities.map(x=>x.title),window.lastDailyTitle||null);
+  const picked=dailyActivities.find(x=>x.title===item);
+  window.lastDailyTitle=item;
+  $('dailyResult').innerHTML='<small>YOUR DAILY PICK · '+escapeHTML(picked.group)+'</small><strong>'+escapeHTML(picked.title)+'</strong><p class="desc" style="margin-top:8px">'+escapeHTML(picked.detail)+'</p>';
+  saveHistory('กิจกรรมวันนี้: '+picked.title);
+};
+$('challengeBtn').onclick=()=>{
+  const task=noRepeat(challenges,window.lastChallenge||null);
+  window.lastChallenge=task;
+  $('challengeResult').innerHTML='<small>YOUR NEXT LITTLE QUEST</small><strong>'+escapeHTML(task)+'</strong>';
+  $('challengeCount').textContent='มีชาเลนท์ทั้งหมด '+challenges.length+' แบบ · สุ่มใหม่ได้เรื่อย ๆ';
+  saveHistory('Challenge: '+task);
+};
+$('challengeCount').textContent='มีชาเลนท์ทั้งหมด '+challenges.length+' แบบ · สุ่มใหม่ได้เรื่อย ๆ';
+renderHistory();
+paintTimer();
+</script>
+</body>
+</html>
