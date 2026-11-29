@@ -347,7 +347,7 @@ function setFocusCharacter(key){
  activeFocusCharacter=key;const c=focusCharacters[key];
  $('characterBannerName').textContent=c.name;pickCharacterImage();pickCharacterQuote();
 }
-$('characterPick').onclick=()=>{const next=activeFocusCharacter==='uta'?'tsuchi':'uta';setFocusCharacter(next)};
+$('characterPick').onclick=()=>{const choices=Object.keys(focusCharacters).filter(key=>key!==activeFocusCharacter);setFocusCharacter(choices[Math.floor(Math.random()*choices.length)])};
 $('characterImagePick').onclick=pickCharacterImage;
 $('characterQuotePick').onclick=pickCharacterQuote;
 $('characterBannerClose').onclick=()=>{$('characterBanner').classList.add('hidden');$('characterBannerShow').classList.remove('hidden')};
